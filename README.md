@@ -2,11 +2,13 @@
 
 Aplicație desktop portabilă pentru Windows: descarcă media de pe YouTube și alte site-uri (prin yt-dlp) și convertește fișiere locale (prin ffmpeg). A fost construită de la început pentru cititoarele de ecran NVDA și JAWS, dar este pentru toată lumea: se folosește la fel de comod și cu mouse-ul (player cu imagine și bară de control, butoane, clic dreapta pentru meniuri, tragerea linkurilor și a fișierelor în program; vezi secțiunea 10).
 
-> **In English:** Download Media Converter is a free, portable Windows app (Windows 10/11) that downloads audio and video from YouTube and 1,700+ sites, converts local files (including DVD and device presets), searches YouTube, YouTube Music, SoundCloud, Dailymotion, PeerTube, Internet Archive and eteatru.ro, and plays clips with Romanian translation of subtitles. It is for everyone: built especially for the NVDA and JAWS screen readers and fully usable from the keyboard, and just as comfortable with the mouse (video player with a control bar, buttons, right-click menus, drag and drop). The interface and this documentation are in Romanian. **Download:** [latest release](https://github.com/DanielTataru626/download-media-converter/releases/latest). License: MIT.
+> **In English:** Download Media Converter is a free, portable Windows app (Windows 10/11) that downloads audio and video from YouTube and 1,700+ sites, converts local files (including DVD and device presets), searches YouTube, YouTube Music, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro, TVR Plus (watch only, free TVR Plus account required), TRM, the public broadcaster of Moldova (live TV, live radio and shows, play only) and Radio România, the Romanian public radio (30 live stations, schedules and podcasts), plays clips with Romanian translation of subtitles, and records from TVR Plus, TRM and Radio România for personal use. From version 1.1.0 on it updates itself, after a Yes / No question. It is for everyone: built especially for the NVDA and JAWS screen readers and fully usable from the keyboard, and just as comfortable with the mouse (video player with a control bar, buttons, right-click menus, drag and drop). The interface and this documentation are in Romanian. **Download:** [latest release](https://github.com/DanielTataru626/download-media-converter/releases/latest). License: MIT.
 
 **Descărcare:** [ultima versiune](https://github.com/DanielTataru626/download-media-converter/releases/latest) (fișierul `DownloadMediaConverter-portabil.zip`; se dezarhivează și se pornește `Download Media Converter.exe`).
 
-**Versiunea curentă: 1.0.0** (22 noiembrie 2026). Prima versiune stabilă: descărcare, conversie (inclusiv preseturi pentru dispozitive și lipire), căutare pe mai multe platforme (inclusiv YouTube Music și teatrul radiofonic eteatru.ro, cu catalogul pe categorii), redare cu imagine (ecran complet cu F, traducere în română a subtitrărilor sau a textului de pe imagine cu O), albume și playlist-uri redate în ordine și descărcate numerotat. Numărul versiunii este în `src\Program.cs` (`AppVersion`), `src\AssemblyInfo.cs`, `src\app.manifest` și `despre.txt`.
+**Versiunea curentă: 1.1.0** (decembrie 2026). Nou în 1.1.0: programul se actualizează singur, cu o confirmare Da / Nu (secțiunea 4); platforma TVR Plus (cu un cont gratuit), cu programul TV al canalelor; platforma TRM (Moldova 1, Moldova 2 și posturile Radio Moldova în direct, cu emisiunile și programul lor, fără cont); platforma Radio România (30 de posturi în direct, programul lor și emisiunile cu episoade, fără cont); înregistrarea audio și video de la TVR Plus, TRM și Radio România; conversia audio pornește implicit de la 320 kbps; pornirea direct pe filele Descărcare, Căutare, Conversie; căutarea nu mai are număr limită de rezultate; albumele se numerotează după lista oficială a pieselor; la Conversie se aud doar procentele; calitățile se citesc fără număr de ordine; pagina Căutare pornește mereu de la „Toate platformele odată”; YouTube primește mai puține cereri, iar refuzul lui este explicat în română. Versiunea 1.0.0 (publicată la 8 decembrie 2026) nu se actualizează singură, deci se înlocuiește manual, o singură dată.
+
+Ce conține programul: descărcare, conversie (inclusiv preseturi pentru dispozitive și lipire), căutare pe mai multe platforme (inclusiv YouTube Music, teatrul radiofonic eteatru.ro, TVR Plus, TRM și Radio România, ultimele patru cu catalogul pe categorii), redare cu imagine (ecran complet cu F, traducere în română a subtitrărilor sau a textului de pe imagine cu O), înregistrare audio și video (doar la TVR Plus, TRM și Radio România), albume și playlist-uri redate în ordine, iar albumele descărcate numerotate ca pe copertă. Numărul versiunii este în `src\Program.cs` (`AppVersion`), `src\AssemblyInfo.cs`, `src\app.manifest` și `despre.txt`.
 
 ## 1. Tehnologia aleasă și motivul
 
@@ -17,7 +19,7 @@ Aplicație desktop portabilă pentru Windows: descarcă media de pe YouTube și 
 | Meniu clasic real | `MainMenu` din .NET Framework creează un **HMENU Win32 nativ**, nu un `MenuStrip` desenat. NVDA și JAWS anunță „Bara de meniu” la Alt sau F10, ca în Notepad-ul clasic. Varianta pe .NET 8/10 nu mai are `MainMenu`. |
 | Controale native | TextBox, ComboBox, CheckBox, Button, ListView, ProgressBar, StatusBar și TabControl sunt controalele Win32 standard (EDIT, COMBOBOX, SysListView32 etc.). Cititoarele de ecran le cunosc de zeci de ani. |
 | Anunțuri vocale | .NET 4.8 are `RaiseAutomationNotification`, adică evenimente UI Automation pe care NVDA și JAWS le citesc fără să mute focusul. |
-| Portabil | .NET Framework 4.8 este inclus în Windows 10 și 11. Executabilul are în jur de 400 KB și nu cere instalarea unui runtime. |
+| Portabil | .NET Framework 4.8 este inclus în Windows 10 și 11. Executabilul are în jur de 700 KB și nu cere instalarea unui runtime. |
 | Compilare simplă | Se compilează cu `csc.exe`, care există deja în Windows. Nu e nevoie de Visual Studio. |
 
 Alternativele respinse: WPF are un meniu care nu este HMENU nativ, iar Electron sau alte soluții web sunt greoaie și au accesibilitate inconsecventă. wxPython ar funcționa, dar împachetarea cu PyInstaller dă un exe mare, adesea semnalat de antivirusuri.
@@ -28,31 +30,48 @@ Alternativele respinse: WPF are un meniu care nu este HMENU nativ, iar Electron 
 cod sursa\
 ├─ build.ps1                 compilare + arhivă portabilă
 ├─ README.md
+├─ LICENSE                   licența MIT
+├─ despre.txt                prezentarea programului, copiată lângă exe la compilare
 ├─ src\
 │  ├─ Program.cs             punct de intrare, TLS, jurnal de erori
 │  ├─ AppPaths.cs            căi portabile (date\ lângă exe)
 │  ├─ Settings.cs            setari.ini (cheie=valoare, UTF-8)
+│  ├─ EntryBox.cs            câmpurile de text: opresc literele repetate de o tastă apăsată în altă parte
 │  ├─ ProcessRunner.cs       rulare asincronă yt-dlp/ffmpeg, oprire, ghilimele
 │  ├─ ComponentUpdater.cs    actualizare securizată yt-dlp / ffmpeg / deno
+│  ├─ ProgramUpdater.cs      actualizarea programului însuși, din pagina Release de pe GitHub
+│  ├─ MainForm.ProgramUpdate.cs  întrebarea Da / Nu, anunțurile și repornirea la actualizarea programului
 │  ├─ MediaCommands.cs       construire comenzi și citirea progresului
 │  ├─ MediaJoin.cs           analiza fișierelor și comenzile de lipire
 │  ├─ MainForm.cs            interfața: meniu, pagini Descărcare și Conversie, anunțuri
 │  ├─ MainForm.Search.cs     pagina Căutare, meniul contextual al rezultatelor, redare
+│  ├─ ConvertPresetForm.cs   fereastra „Parametri de ieșire”: preseturile formatelor și ale dispozitivelor
+│  ├─ StatusLine.cs          rândul „Starea redării” din fereastra de redare
 │  ├─ JoinForm.cs            fereastra separată „Lipire fișiere” (și fără re-codare)
 │  ├─ MediaPlayer.cs         redare cu imagine și sunet (yt-dlp → ffmpeg → waveOut + cadre), pauză, derulare, volum
-│  ├─ PlayerForm.cs          fereastra de redare: imaginea, tastele Space, săgeți, P, N, T, F, O, Escape și gesturile de mouse
+│  ├─ PlayerForm.cs          fereastra de redare: imaginea, tastele Space, săgeți, P, N, T, R, F, O, Escape și gesturile de mouse
 │  ├─ PlayerControlBar.cs    bara de jos pentru mouse (derulare, butoane, volum), fără focus și fără Tab
 │  ├─ ScreenOcr.cs           OCR pe cadre (Windows.Media.Ocr, prin reflecție) și traducere în română
 │  ├─ SubtitleTrack.cs       subtitrările clipului (yt-dlp, json3), traduse pe loturi și sincronizate cu redarea
 │  ├─ MainForm.UpNext.cs     redare: clipul următor, amestec aleatoriu de listă și sugestii (N și la terminare), repetarea (R)
-│  ├─ MainForm.ETeatru.cs    Căutare, doar la eteatru.ro: arborele „Categorii eteatru.ro” și „Nelimitat”
+│  ├─ MainForm.ETeatru.cs    Căutare: arborele de categorii și anunțul noutăților, la eteatru.ro, TVR Plus, TRM și Radio România
+│  ├─ MainForm.TvrPlus.cs    Căutare: TVR Plus (rezultate, episoade, Program TV, „Contul meu” și ferestrele contului); emisiunile, canalele și programul, comune cu TRM și Radio România
+│  ├─ MainForm.Record.cs     Înregistrarea: pornirea din fereastra de redare, numele și formatul fișierului, legătura cu fereastra principală
+│  ├─ RecordForm.cs          fereastra de înregistrare, cu filele Audio și Video, și fereastra Opțiuni
+│  ├─ Recorder.cs            motorul de înregistrare: segmente ffmpeg, pauză, reluare, îmbinare și salvare
+│  ├─ TvrPlus.cs             TVR Plus: catalog, căutare, episoade, Program TV, cont și adresa de redare (API-ul site-ului)
+│  ├─ Trm.cs                 TRM: canale TV și radio în direct, emisiuni, episoade, program și adresa de redare
+│  ├─ RadioRomania.cs        Radio România: posturile în direct, programul lor, emisiuni și episoade (podcast.srr.ro)
 │  ├─ MainForm.YouTubeMusic.cs  Căutare: YouTube Music (piese, albume, playlist-uri), prin interfața de căutare music.youtube.com
-│  ├─ SiteSupport.cs         site-uri pe care yt-dlp nu le cunoaște (eteatru.ro); un handler pentru fiecare site
+│  ├─ Tracklist.cs           lista oficială a pieselor unui album (Deezer, iTunes, Electrecord, MusicBrainz) și potrivirea ei
+│  ├─ MainForm.Tracklist.cs  numerotarea fișierelor și a metadatelor după lista oficială
+│  ├─ YouTubeErrors.cs       mesajul în română pentru refuzul YouTube („not a bot”)
+│  ├─ SiteSupport.cs         site-uri pe care yt-dlp nu le cunoaște (eteatru.ro, TVR Plus, TRM, Radio România); câte o clasă pentru fiecare site
 │  ├─ Sounds.cs              sunetele de început, gata și eroare
 │  ├─ AssemblyInfo.cs        versiune + TargetFramework 4.8 (activează accesibilitatea)
 │  ├─ app.manifest           DPI, căi lungi, controale comune v6, asInvoker
 │  └─ app.config             comutatoare explicite de accesibilitate WinForms
-└─ dist\Download Media Converter-portabil.zip   arhivă pentru distribuire (exe + config)
+└─ dist\Download Media Converter-portabil.zip   arhivă pentru distribuire (exe, config, despre.txt, LICENSE.txt)
 ```
 
 Tot proiectul stă într-un singur folder (aici numit `Download Media Converter`; poate fi oriunde):
@@ -61,12 +80,15 @@ Tot proiectul stă într-un singur folder (aici numit `Download Media Converter`
 Download Media Converter\
 ├─ Download Media Converter.exe          programul, gata de folosit
 ├─ Download Media Converter.exe.config
+├─ despre.txt, LICENSE.txt
 ├─ date\                                 creat la prima pornire
 │  ├─ setari.ini
+│  ├─ eteatru_catalog.txt, tvrplus_catalog.txt, trm_catalog.txt, radioromania_catalog.txt   cataloagele de la pornirea anterioară (pentru noutăți)
+│  ├─ tvrplus_cont.dat                   doar după autentificarea la TVR Plus: sesiunea, criptată
 │  ├─ erori.log                          doar dacă apar erori neașteptate
 │  ├─ sunete\                            opțional: sunete proprii
 │  └─ instrumente\                       yt-dlp.exe, ffmpeg.exe, ffprobe.exe, deno.exe
-└─ cod sursa\                            structura de mai sus (src, build.ps1, README.md, dist)
+└─ cod sursa\                            structura de mai sus (src, build.ps1, README.md, LICENSE, despre.txt, dist)
 ```
 
 Dacă folderul aplicației nu poate fi scris (de exemplu în Program Files), datele sunt mutate automat în `%LOCALAPPDATA%\DownloadMediaConverter`.
@@ -85,7 +107,7 @@ Programul compilat se scrie în folderul de deasupra codului sursă (de exemplu 
 - Programul trebuie închis înainte de compilare, altfel scriptul se oprește cu un mesaj.
 - Pentru alt folder de ieșire: `build.ps1 -OutDir "E:\Alt folder"`.
 
-**Trimiterea programului altei persoane:** trimiteți arhiva `dist\Download Media Converter-portabil.zip`. Ea conține doar exe-ul, fișierul `.exe.config`, `despre.txt` și licența (`LICENSE.txt`). Folderul `date\`, cu setările dumneavoastră și componentele de aproximativ 330 MB, nu intră în arhivă. Nici codul sursă nu intră. Textul din `despre.txt` se editează în `cod sursa\despre.txt` și este copiat lângă exe la fiecare compilare.
+**Trimiterea programului altei persoane:** trimiteți arhiva `dist\Download Media Converter-portabil.zip`. Ea conține doar exe-ul, fișierul `.exe.config`, `despre.txt` și licența (`LICENSE.txt`). Folderul `date\`, cu setările, contul TVR Plus (dacă v-ați autentificat) și componentele de aproximativ 330 MB, nu intră în arhivă. Nu trimiteți nimănui acest folder. Nici codul sursă nu intră. Textul din `despre.txt` se editează în `cod sursa\despre.txt` și este copiat lângă exe la fiecare compilare.
 
 Programul se poate muta oricând în alt folder sau pe un stick USB, cu tot cu `date\`. La prima pornire într-un folder nou, fără `date\`, aplicația întreabă dacă să descarce componentele (aproximativ 150 MB).
 
@@ -108,6 +130,20 @@ Pașii unei actualizări:
 
 Setările se găsesc în meniu. **Instrumente → Actualizare automată** are variantele: la fiecare pornire, zilnic (implicit), săptămânal sau niciodată. **Instrumente → Verifică și actualizează componentele acum** (Ctrl+U) face o verificare manuală.
 
+### Actualizarea programului însuși
+
+La pornire, după aceeași setare **Instrumente → Actualizare automată** (implicit cel mult o dată pe zi; cu „Niciodată” nu se verifică nimic), programul întreabă GitHub care este ultima versiune publicată. Dacă nu există una nouă sau nu este internet, nu se aude nimic. Oricând, verificarea se poate cere din **Ajutor → Verifică actualizările programului**, care spune și „Aveți cea mai nouă versiune”.
+
+1. Când există o versiune nouă, apare o casetă standard Windows, cu versiunea, lista „Ce e nou” și butoanele **Da / Nu**. „Da” este butonul implicit; dacă ați început deja să lucrați în program, implicit este „Nu”, ca un Enter apăsat pentru altceva să nu pornească actualizarea.
+2. La **Da**, arhiva portabilă se descarcă de pe pagina Release, se verifică și ia locul versiunii vechi. Programul se închide, pornește singur din nou și anunță „Programul a fost actualizat la versiunea ...”.
+3. La **Nu**, versiunea respectivă nu se mai propune la pornire; rămâne disponibilă din meniul Ajutor.
+
+Folderul `date\` (setările, componentele, cataloagele, contul TVR Plus) nu este atins. Verificările: doar HTTPS, doar depozitul oficial, SHA-256 (suma calculată de GitHub pentru fișier), iar programul din arhivă trebuie să aibă exact versiunea anunțată. Dacă ceva eșuează, rămâne versiunea veche și se propune pagina de descărcare. La fel și dacă folderul programului nu poate fi scris (de exemplu în Program Files).
+
+Un program pornit nu poate fi șters, dar poate fi redenumit: cel vechi devine `Download Media Converter.exe.vechi` și se șterge la repornire.
+
+**Pentru publicarea unei versiuni noi**, Release-ul de pe GitHub trebuie să aibă: eticheta de forma `v1.2.0`, aceeași cu `AppVersion`; arhiva cu numele exact `DownloadMediaConverter-portabil.zip`; în descriere, un rând `**Ce e nou**` urmat de lista schimbărilor (textul din întrebare).
+
 ## 5. Interfața nu se blochează
 
 - Toate programele externe rulează prin `ProcessRunner.RunAsync`, pe un fir de fundal, fără fereastră de consolă și cu ieșirea citită linie cu linie.
@@ -122,6 +158,7 @@ Verificarea s-a făcut prin MSAA, interfața folosită și de cititoarele de ecr
 - Bara de meniu are rolul „bară meniu”, cu elementele Fișier (Alt+F), Descărcare (Alt+D), Conversie (Alt+C), Instrumente (Alt+I) și Ajutor (Alt+J). Toate submeniurile au litere subliniate și scurtături afișate.
 - Fiecare câmp are un nume clar și tasta Alt preluată de la eticheta lui. De exemplu: „Adrese URL, câte una pe linie” (Alt+A), „Tip conținut” (Alt+T), „Format” (Alt+O), „Calitate” (Alt+E). Controalele nu folosesc literele F, D, C, I și J, care sunt rezervate meniului.
 - Ordinea de Tab urmează ordinea vizuală.
+- La pornire, focusul este pe file, la „Descărcare”. Săgeată stânga / dreapta trece la Căutare și Conversie, iar Tab intră în pagină. Cataloagele și verificările de la pornire lucrează în fundal și nu mută focusul. Doar o întrebare a programului (versiune nouă sau componente lipsă) deschide o fereastră; după răspuns, focusul revine pe file.
 - La pornirea, terminarea sau eșecul unei operații, aplicația trimite anunțuri vocale. Progresul se anunță din 10 în 10%, din 25 în 25% sau deloc (Instrumente → Anunțuri de progres). Ultima stare se citește din bara de stare (NVDA+End sau, în JAWS, Insert+Page Down).
 
 ## 7. Formate disponibile
@@ -137,7 +174,16 @@ AVI și FLV nu pot conține codecurile moderne folosite de YouTube (VP9, AV1, Op
 
 „Format original” păstrează fluxurile exact cum vin de pe server, fără re-codare. Pentru audio, de obicei rezultă .webm (Opus) sau .m4a. Pentru video, imaginea și sunetul sunt doar combinate, în containerul ales automat de yt-dlp.
 
-**Playlist-urile în subfolder.** Cu opțiunea „Descarcă toată lista de redare (playlist)” bifată, clipurile unui playlist sau ale unui canal se salvează într-un subfolder creat automat, cu numele playlist-ului, în folderul de destinație. Fișierele se **numerotează automat** în ordinea din playlist, album sau canal, cu două cifre: `Descărcări\Numele playlist-ului\01 Titlul clipului.mp3`, `02 ...`, ... `10 ...`. yt-dlp curăță singur caracterele care nu sunt permise în numele de foldere din Windows. Șablonul folosit este `%(playlist_title|.)s/%(playlist_index&{:02d} |)s%(title)s.%(ext)s`: un clip care nu face parte dintr-un playlist primește folderul „.” și niciun număr, adică se salvează direct în folderul de destinație, ca `Titlul clipului.mp3`. Fără opțiunea bifată, clipurile individuale se salvează direct în folderul de destinație, ca până acum. Același lucru se întâmplă la descărcarea unui album, playlist sau canal din pagina Căutare, pe toate platformele (inclusiv YouTube Music și „YouTube, playlist-uri și canale”). Clipurile și piesele descărcate singure rămân fără număr. Exemplu verificat: EP-ul „Yalla (Remixes)” de pe YouTube Music s-a salvat ca `Yalla (Remixes)\01 Yalla.mp3` ... `05 Yalla (Extended Version).mp3`.
+**Playlist-urile în subfolder.** Cu opțiunea „Descarcă toată lista de redare (playlist)” bifată, clipurile unui playlist sau ale unui canal se salvează într-un subfolder creat automat, cu numele playlist-ului, în folderul de destinație. Fișierele au doar titlul: `Descărcări\Numele playlist-ului\Titlul clipului.mp3`. Numărul în față, `01 - Titlu.mp3`, apare numai la albumele la care s-a găsit lista oficială a pieselor (vezi mai jos). Două clipuri cu același titlu devin `Titlu.mp3` și `Titlu (2).mp3`. yt-dlp curăță singur caracterele care nu sunt permise în numele de foldere din Windows. În timpul descărcării, fișierele au în față poziția din listă (șablonul `%(playlist_title|.)s/%(playlist_index&{:02d} |)s%(title)s.%(ext)s`), ca două clipuri cu același titlu să nu fie luate drept același fișier; la sfârșit poziția se scoate. Un clip care nu face parte dintr-un playlist se salvează direct în folderul de destinație, ca `Titlul clipului.mp3`. La fel se întâmplă la descărcarea din pagina Căutare, pe toate platformele (inclusiv YouTube Music și „YouTube, playlist-uri și canale”). La o nouă descărcare a aceleiași liste, fișierele din subfolderul ei se înlocuiesc.
+
+**Numerotarea albumelor după lista oficială.** După descărcarea unui album (din Căutare sau cu „Descarcă toată lista de redare”), programul caută pe internet lista oficială a pieselor, cea de pe copertă: întâi la Deezer, apoi la iTunes, apoi pe site-ul Electrecord, apoi la MusicBrainz (surse publice, fără cont și fără cheie). Dacă o găsește, fișierele primesc numărul oficial, `01 - Titlul piesei.mp3`, oricare ar fi ordinea din playlist, iar numărul se scrie și în metadate (câmpul „track”, de exemplu 3/12; la AAC simplu și WAV doar în nume, iar la video doar în nume).
+
+- Potrivirea este intenționat strictă: numele albumului și artistul trebuie să corespundă, iar **fiecare** piesă descărcată trebuie să se regăsească exact o dată pe lista oficială, după titlu (fără „(Official Video)”, „(Remastered 2011)” etc.) sau după titlul de bază și durată. Un remix sau o variantă live nu trece drept piesa originală.
+- Dacă albumul nu se găsește, o singură piesă nu se potrivește, două ediții au ordini diferite sau nu răspunde internetul (cel mult 40 de secunde), fișierele rămân fără număr: `Titlul piesei.mp3`. Descărcarea nu este blocată, iar motivul apare doar în jurnal.
+- **Electrecord:** magazinul electrecord.ro are lista pieselor doar la o parte dintre edițiile și reeditările noi (de exemplu „Maria Tănase – Privighetoarea”). Discurile vechi se caută la MusicBrainz, care are peste 800 de discuri Electrecord.
+- La titlurile românești nu contează diacriticele și nici scrierea cu î sau â („Nu-mi cere să cînt” / „Nu-mi cere să cânt”).
+- La albumele cu mai multe discuri, numerele continuă de la un disc la altul.
+- Nu este nevoie de nicio bibliotecă în plus: totul folosește .NET Framework și ffmpeg-ul programului.
 
 **Anunțurile la conversia de după descărcare.** La formatele care se transformă după descărcare (MP3, M4A, AAC, OPUS, OGG, WAV, FLAC, AVI, FLV), programul spune „Se transformă...” o singură dată, la începutul transformării. Apoi spune doar procentele, din 10 în 10: „10 la sută”, „20 la sută” ... „90 la sută”. Coloana Progres arată „Transformare: N%”. yt-dlp nu raportează singur progresul conversiei. De aceea programul îi cere lui ffmpeg să-l scrie într-un fișier temporar (`-progress`), pe care îl citește la fiecare jumătate de secundă și îl raportează la durata clipului. La mai multe adrese, „Se transformă...” are în față numărul elementului, de exemplu „Elementul 2 din 3: Se transformă...”. Fișierul temporar se șterge la sfârșitul descărcării.
 
@@ -196,7 +242,7 @@ Meniul **Conversie** urmează meniurile din Freemake: Adaugă video (Ctrl+O), Ad
 
 Space sau Enter pe un format deschide fereastra **Parametri de ieșire**, care are doar trei elemente, în această ordine la Tab:
 
-1. **Preset** (Alt+P): presetul gata făcut, de exemplu „Calitate optimă – 192 kbps (recomandat)” sau „HD 720p – calitate bună”. Formatele fără pierderi (WAV, FLAC, ALAC...) și cele cu bitrate fix (AMR, DTS) au un singur preset. Dispozitivele au preseturile modelelor lor (de exemplu „iPhone, iPad și Apple TV – Full HD 1080p” sau „PSP – 480 × 272”).
+1. **Preset** (Alt+P): presetul gata făcut, de exemplu „Calitate maximă – 320 kbps (recomandat)”, ales implicit la formatele audio, sau „HD 720p – calitate bună”. Formatele fără pierderi (WAV, FLAC, ALAC...) și cele cu bitrate fix (AMR, DTS) au un singur preset. Dispozitivele au preseturile modelelor lor (de exemplu „iPhone, iPad și Apple TV – Full HD 1080p” sau „PSP – 480 × 272”).
 2. **Convertește** (Alt+V sau Enter): pornește conversia în formatul și presetul ales, plus lipirea dacă Lipire fișiere este activă.
 3. **Salvează fără a converti** (Alt+S): doar reține formatul și presetul ales; conversia pornește mai târziu cu Convertește sau F6.
 
@@ -205,6 +251,8 @@ Escape închide fereastra fără schimbări. Folderul de destinație și suprasc
 Rezoluția video poate fi cea originală, 1080p, 720p sau 480p (la dispozitive și 360p, 272p sau 240p); imaginea doar se micșorează, nu se mărește niciodată.
 
 **Numele fișierelor rezultate.** Fișierul rezultat păstrează numele original al fișierului sursă, cu extensia formatului ales, fără adaosuri. La lipire, numele este al primului fișier din listă: `Partea 1.vob` + `Partea 2.vob` → `Partea 1.mp4`. Destinația implicită este **Descărcări** (Downloads), sau folderul ales cu Răsfoiește. Dacă există deja un fișier cu același nume și suprascrierea nu e activă, se adaugă un număr: `Partea 1 (1).mp4`.
+
+**Anunțurile în timpul conversiei** sunt doar procentele („25 la sută”, „50 la sută” ..., după pasul ales la Instrumente → Anunțuri de progres), fără numele fișierului. La mai multe fișiere se aude la trecerea de la unul la altul „Fișierul 2 din 5: conversia a început.”. Rândul pe care stă focusul în listă nu se schimbă în timpul conversiei, pentru că NVDA și JAWS l-ar reciti întreg, cu numele fișierului, la fiecare procent; starea finală se scrie la sfârșit. La fel se întâmplă la lipire.
 
 ### Lipire fără re-codare (fereastră separată)
 
@@ -231,14 +279,14 @@ Fișierul lipit **păstrează numele original al primului fișier**, fără adao
 
 Pagina Căutare este a doua: Descărcare → Căutare → Conversie.
 
-Ordinea la Tab: câmpul de căutare → **Caută** → **Rezultate** → **Număr de rezultate** → (doar la eteatru.ro: **Categorii eteatru.ro**) → Folder destinație → Răsfoiește → Pauză / Oprește redarea.
+Ordinea la Tab: câmpul de căutare → **Caută** → **Rezultate** → (doar la eteatru.ro, TVR Plus, TRM și Radio România: **Categorii**) → Folder destinație → Răsfoiește → Pauză / Oprește redarea.
 
 La trecerea pe pagină cu Ctrl+Tab (Ctrl+Shift+Tab, Ctrl+Page Down / Page Up sau meniul Fișier), focusul ajunge direct în controlul paginii noi, înainte ca pagina veche să fie ascunsă. Astfel, NVDA și JAWS nu mai apucă să spună „Desc...” (de la Descărcare) înainte de Căutare.
 
-1. **Câmpul de căutare** (Alt+T): scrieți ce căutați și apăsați **Enter** (caută în modul ales ultima dată) sau Tab până la Caută. Când rezultatele sunt gata, **focusul trece singur în lista Rezultate**, pe primul rezultat, în orice mod (toate platformele, o singură platformă sau YouTube, playlist-uri și canale). NVDA / JAWS citesc rezultatul, apoi numărul lor („4 rezultate.”). Dacă între timp ați trecut în altă parte a programului, focusul nu se mută, iar anunțul amintește de Alt+Z. Dacă nu s-a găsit nimic, focusul rămâne în câmp. **Ctrl+Backspace** șterge cuvântul dinaintea cursorului. Funcționează și în câmpul de adrese și în câmpurile de folder. TextBox-ul din Windows Forms nu face asta singur, ci scrie un caracter invizibil.
+1. **Câmpul de căutare** (Alt+T): scrieți ce căutați și apăsați **Enter** (caută în modul ales; la pornirea programului, pe toate platformele odată) sau Tab până la Caută. Când rezultatele sunt gata, **focusul trece singur în lista Rezultate**, pe primul rezultat, în orice mod (toate platformele, o singură platformă sau YouTube, playlist-uri și canale). NVDA / JAWS citesc rezultatul, apoi numărul lor („4 rezultate.”). Dacă între timp ați trecut în altă parte a programului, sau ați început să scrieți alt termen, focusul nu se mută, iar anunțul amintește de Alt+Z. Dacă nu s-a găsit nimic, focusul rămâne în câmp. **Ctrl+Backspace** șterge cuvântul dinaintea cursorului. Funcționează și în câmpul de adrese și în câmpurile de folder. TextBox-ul din Windows Forms nu face asta singur, ci scrie un caracter invizibil. În câmp intră doar ce se tastează în el: dacă litera unei comenzi (de exemplu T din Alt+T sau litera unei opțiuni din meniul Caută) rămâne apăsată după ce focusul a ajuns aici, repetările ei nu se mai scriu. Scrierea obișnuită, tasta ținută apăsat în câmp și diacriticele nu sunt afectate.
 2. **Caută** (Alt+A; buton cu meniu), imediat după câmp: Enter, Space sau clic deschide un meniu standard cu două opțiuni:
    - **Clipuri de pe orice platformă**, cu submeniul platformelor:
-     - Toate platformele odată (YouTube, YouTube Music, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro), cu rezultatele alternate între platforme;
+     - Toate platformele odată (YouTube, YouTube Music, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro, TVR Plus, TRM, Radio România), cu rezultatele alternate între platforme;
      - YouTube, doar clipuri;
      - YouTube, cele mai recente clipuri;
      - YouTube Music (music.youtube.com; tasta M în submeniu): piese, albume și playlist-uri, direct în rezultate. Întâi câteva albume (și single-uri / EP-uri), apoi câteva playlist-uri, apoi piesele. Coloana „Sursă” spune tipul: „YouTube Music” (piesă), „YouTube Music, album”, „YouTube Music, playlist”; la „Canal / autor” apare artistul sau autorul playlist-ului. Vezi mai jos „YouTube Music”.
@@ -247,26 +295,32 @@ La trecerea pe pagină cu Ctrl+Tab (Ctrl+Shift+Tab, Ctrl+Page Down / Page Up sau
      - PeerTube (toate serverele publice, prin Sepia Search);
      - Internet Archive (archive.org);
      - eteatru.ro (teatru radiofonic; tasta E în submeniu). Rezultatele sunt spectacole: Titlu, autorul în coloana „Canal / autor”, Sursă „eteatru.ro”. Site-ul nu publică durata în căutare, așa că această coloană rămâne goală.
+     - TVR Plus (tvrplus.ro; tasta V în submeniu): emisiuni, filme, teatru TV și canale în direct. Redarea cere un cont gratuit. Vezi secțiunea „TVR Plus”.
+     - TRM (Teleradio-Moldova; tasta O în submeniu): Moldova 1, Moldova 2 și posturile Radio Moldova în direct, plus emisiunile lor. Fără cont. Vezi secțiunea „TRM”;
+     - Radio România (tasta N în submeniu): toate posturile Radio România în direct, programul lor și emisiunile cu episoade. Fără cont. Vezi secțiunea „Radio România”.
    - **YouTube, playlist-uri și canale**: întâi canalele, apoi playlist-urile, apoi clipurile.
 
-   Imediat după alegere, focusul trece în câmpul de căutare. Numele câmpului spune modul ales, de exemplu „Caută clipuri pe orice platformă” sau „Caută pe YouTube (clipuri, playlist-uri și canale)”. Se aude și un anunț scurt, de exemplu „Mod ales: SoundCloud”. Dacă termenul era deja scris, căutarea pornește imediat. Modul ales se păstrează și la următoarea pornire.
+   Imediat după alegere, focusul trece în câmpul de căutare. Numele câmpului spune modul ales, de exemplu „Caută clipuri pe orice platformă” sau „Caută pe YouTube (clipuri, playlist-uri și canale)”. Se aude și un anunț scurt, de exemplu „Mod ales: SoundCloud”. Dacă termenul era deja scris, căutarea pornește imediat. Modul ales rămâne până la închiderea programului. **La fiecare pornire, pagina Căutare începe de la zero, cu „Toate platformele odată”.**
 3. **Rezultate** (Alt+Z): o listă cu coloanele Titlu, Canal / autor, Durată, Sursă (de exemplu „YouTube, clip”, „YouTube, playlist”, „YouTube, canal”, „Dailymotion”) și Stare. Săgețile parcurg rezultatele **fără să pornească redarea**.
-4. **Număr de rezultate** (Alt+N), după listă: 10, 20, 30, 50, 100, 200 sau 500 (implicit 500). Doar la sursa eteatru.ro apare și **Nelimitat**, pentru căutare și pentru categorii. La trecerea pe altă sursă, „Nelimitat” dispare din listă, iar numărul revine la 500.
-5. **Categorii eteatru.ro** (Alt+G), după Număr de rezultate. Vizibil și accesibil **doar când sursa aleasă este eteatru.ro**. La orice altă sursă (Toate platformele odată, altă platformă, YouTube, playlist-uri și canale) este ascuns complet: nu apare la Tab, iar Alt+G nu face nimic.
+4. **Fără număr limită de rezultate.** Lista „Număr de rezultate” nu mai există. Primele rezultate apar în 1–2 secunde, iar focusul trece pe ele („20 rezultate, se mai încarcă.”). Restul se adaugă singur la sfârșitul listei, fără să mute focusul și fără să recitească rândul curent; la final se aude „Căutare încheiată: 620 rezultate.”. Puteți reda sau descărca imediat; dacă deschideți un album sau un playlist, căutarea continuă, iar la revenirea cu Escape lista este completă.
+   - Căutarea se oprește când platforma nu mai are rezultate. Există o singură oprire de siguranță, la 1000 de rezultate pe platformă, pentru SoundCloud, PeerTube și Internet Archive, care altfel ar trimite mii de potriviri tot mai îndepărtate (YouTube și Dailymotion se opresc de obicei singure înainte). eteatru.ro, TVR Plus, TRM și Radio România dau toate rezultatele odată.
+   - **YouTube și YouTube Music** blochează conexiunile cu prea multe cereri, deci de la ele se cer întâi 100 de rezultate, iar următoarele singure, când ajungeți la ultimele 15 din listă („Încă 200 rezultate.”).
+   - La „YouTube, playlist-uri și canale” și la YouTube Music, înaintea clipurilor apar întâi câte 20 de canale / albume și 20 de playlist-uri.
+   - Albumele, playlist-urile și canalele se deschid întregi. La cele lungi se aude din când în când câte clipuri s-au citit.
+5. **Categorii eteatru.ro** (Alt+G), după Rezultate. Vizibil și accesibil **doar când sursa aleasă este eteatru.ro** (la TVR Plus, TRM și Radio România, în același loc apar „Categorii TVR Plus”, „Categorii TRM”, respectiv „Categorii Radio România”). La orice altă sursă (Toate platformele odată, altă platformă, YouTube, playlist-uri și canale) este ascuns complet: nu apare la Tab, iar Alt+G nu face nimic.
    - Este un arbore cu tot catalogul site-ului, încărcat automat la alegerea sursei eteatru.ro, deci nu trebuie să căutați nimic. Câmpul de căutare rămâne activ pentru o piesă anume.
    - Primul nivel: **Spectacole** și **Povești**, ca în meniul site-ului. Al doilea nivel: „Toate spectacolele” (sau „Toate poveștile”, alfabetic), apoi categoriile, de exemplu „Comedii, 45 spectacole”, „Drama”, „Seriale”, „Spectacole pentru Bacalaureat”, „Legende Românești”, „Poveşti Europene”. Al treilea nivel: spectacolele, ca „Titlu, de Autor”.
    - Catalogul se citește de pe site **o singură dată, la pornirea programului**, în fundal, oricare ar fi sursa aleasă. Nu se mai reîmprospătează periodic. Se citesc paginile „Spectacole”, „Povești” și prima pagină, plus pagina întreagă a fiecărei categorii. Durează câteva secunde, timp în care arborele arată „Se încarcă categoriile eteatru.ro...”. Spectacolele retrase de pe site (pagina lor trimite la prima pagină, de exemplu cele de sezon) se verifică și nu apar. Dacă la pornire nu era internet, catalogul se citește la prima alegere a sursei eteatru.ro.
    - **Anunțul verificării catalogului (la fiecare pornire).** Programul păstrează lista spectacolelor de la pornirea anterioară, în fișierul `date\eteatru_catalog.txt`. După ce catalogul se citește de pe site, se spune obligatoriu, o singură dată pentru acea pornire, unul dintre mesaje: „Catalog actualizat: N spectacole noi.” (sau „un spectacol nou”), ori „Catalog verificat: nu au apărut spectacole noi.”. Al doilea mesaj se spune și la prima pornire, când nu există încă o listă cu care să se compare. Mesajul se aude **doar pe pagina Căutare, cu sursa eteatru.ro**: imediat, dacă sunteți deja acolo când se termină verificarea, altfel la intrarea pe pagină, la alegerea sursei din meniul Caută sau la revenirea din fereastra de redare. Pe alte pagini, pe alte surse sau pe „Toate platformele odată” nu se aude. Nu există verificări periodice: catalogul se citește doar la pornire. Lista nouă se salvează abia după anunț.
-   - Cu un număr de rezultate mai mic decât o categorie, se arată primele spectacole, iar categoria spune, de exemplu, „Comedii, 10 din 45 spectacole”. Cu „Nelimitat” se arată toate.
    - **Săgeată sus / jos** parcurg, **Săgeată dreapta** intră într-o categorie, **Săgeată stânga** sau **Escape** revin la categoria de deasupra (Backspace nu mai are rol de revenire). Enter pe o categorie o deschide sau o închide.
-   - **Enter** pe un spectacol (sau tasta Aplicații, Shift+F10, clic dreapta) deschide **același meniu ca în Rezultate**, cu **„Redare” deja selectat** (Enter, apoi încă un Enter pornește redarea): Redare, Descărcare cu format, Copiază adresa, Deschide în browser. Dublu-clic pornește redarea. Lista de redare este categoria spectacolului (toată categoria, și spectacolele peste „Număr de rezultate”). N (sau sfârșitul spectacolului) trece, după părțile spectacolului curent, la un spectacol **ales la întâmplare din aceeași categorie**, fără spectacolele deja ascultate (vezi „Clipul următor”). La închiderea ferestrei de redare, focusul revine în arbore. La descărcare se aud la fel doar procentele.
+   - **Enter** pe un spectacol (sau tasta Aplicații, Shift+F10, clic dreapta) deschide **același meniu ca în Rezultate**, cu **„Redare” deja selectat** (Enter, apoi încă un Enter pornește redarea): Redare, Descărcare cu format, Copiază adresa, Deschide în browser. Dublu-clic pornește redarea. Lista de redare este categoria spectacolului (toată categoria). N (sau sfârșitul spectacolului) trece, după părțile spectacolului curent, la un spectacol **ales la întâmplare din aceeași categorie**, fără spectacolele deja ascultate (vezi „Clipul următor”). La închiderea ferestrei de redare, focusul revine în arbore. La descărcare se aud la fel doar procentele.
 6. **YouTube Music, albume și playlist-uri.** Enter (sau tasta Aplicații, Shift+F10) deschide meniul, cu „Redare” selectată, ca la piese:
    - **Redare** (deci Enter, apoi încă un Enter): deschide piesele albumului sau ale playlist-ului în listă și pornește redarea primei piese.
    - **Deschide clipurile (playlist sau canal)**: încarcă piesele în listă (Sursă: „Album: …” sau „Playlist: …”); **Escape** sau butonul „← Înapoi” revin la rezultate.
    - **Descărcare cu format** (Audio / Video, cu formatul și calitatea sau rezoluția): descarcă **toate** piesele, cu aceleași anunțuri (doar procentele), iar focusul rămâne în listă. Piesele se salvează într-un subfolder cu **numele original** al albumului sau al playlist-ului (de exemplu `Yalla (Remixes)`, nu „Album - Yalla (Remixes)”, cum l-ar numi yt-dlp).
 
-   Piesele YouTube Music se redau ca la YouTube, dar **doar cu sunet**: imaginea nu se descarcă și nu se decodează, iar **comenzile O (traducere, OCR) și F (ecran complet) nu există deloc**: tastele nu fac nimic și nu anunță nimic, iar opțiunile lipsesc din meniu și din bară (la fel la eteatru.ro). Pornesc mai repede decât clipurile YouTube (vezi „Pornire mai rapidă” la fereastra de redare). P / N, R, descărcarea și anunțurile sunt la fel ca la celelalte platforme. Exemplu verificat: căutarea „inna” a adus 4 albume, 4 playlist-uri și piese; Enter, Enter pe albumul „Caliente” a pornit piesa, iar EP-ul „Yalla (Remixes)” s-a descărcat ca MP3, toate cele 5 piese, în folderul `Yalla (Remixes)`.
-7. **Enter pe un playlist sau pe un canal YouTube** îi încarcă clipurile în aceeași listă (Sursă: „Playlist: …” sau „Canal: …”). **Escape** revine la rezultatele anterioare (Backspace nu mai are rol de revenire, pe nicio platformă). Dacă un canal nu are fila „Videoclipuri” (de exemplu canalele de muzică), se încearcă lista încărcărilor, apoi playlist-urile canalului.
+   Piesele YouTube Music se redau ca la YouTube, dar **doar cu sunet**: imaginea nu se descarcă și nu se decodează, iar **comenzile O (traducere, OCR) și F (ecran complet) nu există deloc**: tastele nu fac nimic și nu anunță nimic, iar opțiunile lipsesc din meniu și din bară (la fel la eteatru.ro, la Radio România și la radioul TRM). Pornesc mai repede decât clipurile YouTube (vezi „Pornire mai rapidă” la fereastra de redare). P / N, R, descărcarea și anunțurile sunt la fel ca la celelalte platforme. Exemplu verificat: căutarea „inna” a adus 4 albume, 4 playlist-uri și piese; Enter, Enter pe albumul „Caliente” a pornit piesa, iar EP-ul „Yalla (Remixes)” s-a descărcat ca MP3, toate cele 5 piese, în folderul `Yalla (Remixes)`.
+7. **Enter pe un playlist sau pe un canal YouTube** îi încarcă clipurile în aceeași listă (Sursă: „Playlist: …” sau „Canal: …”). La fel, Enter pe o emisiune TVR Plus, TRM sau Radio România cu episoade îi arată episoadele (Sursă: „Emisiune: …”). **Escape** revine la rezultatele anterioare (Backspace nu mai are rol de revenire, pe nicio platformă). Dacă un canal nu are fila „Videoclipuri” (de exemplu canalele de muzică), se încearcă lista încărcărilor, apoi playlist-urile canalului.
 8. **Enter** pe un clip (sau tasta Aplicații, ori Shift+F10 pe orice rezultat) deschide un meniu standard, care se parcurge cu săgețile și se închide cu Escape.
 
    **„Redare” este selectată automat** când meniul se deschide de la tastatură, pe orice platformă și în orice mod de căutare. NVDA / JAWS citesc imediat „Redare”, deci nu mai e nevoie de Săgeată jos: **Enter, apoi încă un Enter** pornește redarea. Nimic nu pornește singur la deschiderea meniului. Pentru celelalte opțiuni, săgețile funcționează ca până acum. Pe un playlist sau canal YouTube, Enter îi deschide în continuare clipurile (pe un album sau playlist YouTube Music, Enter deschide meniul); tasta Aplicații sau Shift+F10 deschid meniul, cu „Redare” selectată (Enter deschide clipurile și pornește primul). Cu clic dreapta, meniul apare fără selecție, ca până acum.
@@ -274,18 +328,18 @@ La trecerea pe pagină cu Ctrl+Tab (Ctrl+Shift+Tab, Ctrl+Page Down / Page Up sau
    Opțiunile meniului:
    - **Redare:** se deschide și se activează singură **fereastra de redare**, cu imaginea clipului (cel mult 480p) și sunetul. Pe un playlist sau canal, Redare îi deschide clipurile și pornește primul. Vezi mai jos tastele ferestrei.
    - **Deschide clipurile (playlist sau canal)**: același lucru ca Enter pe un playlist sau canal.
-   - **Descărcare cu format**, cu două submeniuri:
-     - **Audio**: MP3, M4A, AAC, OPUS, OGG, WAV sau FLAC, cu calitatea aleasă dintr-un submeniu (cea mai bună, 320, 256, 192 sau 128 kbps).
-     - **Video**: MP4, MKV, WEBM, MOV, AVI, FLV sau Format original, cu rezoluția aleasă dintr-un submeniu (cea mai bună, 2160p, 1440p, 1080p, 720p, 480p sau 360p).
+   - **Descărcare cu format** (nu există la TVR Plus și TRM; la Radio România, doar la episoadele la care și site-ul are butonul „Descarcă”), cu două submeniuri:
+     - **Audio**: MP3, M4A, AAC, OPUS, OGG, WAV sau FLAC, cu calitatea aleasă dintr-un submeniu: „Cea mai bună disponibilă”, „320 KBPS”, „256 KBPS”, „192 KBPS”, „128 KBPS” (fără număr de ordine în față).
+     - **Video**: MP4, MKV, WEBM, MOV, AVI, FLV sau Format original, cu rezoluția aleasă dintr-un submeniu: „Cea mai bună disponibilă”, „2160P (4K)”, „1440P”, „1080P (Full HD)”, „720P (HD)”, „480P”, „360P”.
 
-     La un album, playlist sau canal se descarcă toate clipurile, numerotate în ordinea din listă („01 Titlu”, „02 Titlu” ...), într-un subfolder cu numele listei.
+     La un album, playlist sau canal se descarcă toate clipurile, într-un subfolder cu numele listei. La albumele cu lista oficială găsită, fișierele se numerotează ca pe copertă („01 - Titlu”); altfel rămân fără număr.
    - **Copiază adresa** și **Deschide în browser**.
 
 **Anunțurile la „Descărcare cu format”.** Indiferent de format (Audio sau Video), de platformă și dacă descărcați un clip sau un playlist sau canal, programul spune la început „Începe descărcarea.”. Apoi spune doar procentele descărcării, din 10 în 10, fără numele fișierului. La formatele care se transformă (MP3, M4A, AAC, OPUS, OGG, WAV, FLAC, AVI, FLV), spune o singură dată „Se transformă...”, tot fără numele fișierului, apoi doar procentele transformării. La un playlist, procentele pornesc din nou la fiecare clip. Cât timp focusul stă pe rândul care se descarcă, coloana „Stare” a acelui rând nu se mai schimbă în timpul descărcării și al transformării. Orice schimbare a rândului cu focus face NVDA/JAWS să-l recitească întreg, cu titlul și autorul, așa că se aud doar procentele. Rezultatul final („Descărcat” sau eroarea) se scrie în rând la sfârșit, iar celelalte rânduri se actualizează normal. La final se aude „Descărcare încheiată. Reușite: …”, iar dacă apare o eroare, se anunță eroarea. Pe pagina Descărcare, anunțurile rămân cele descrise acolo.
 
 Descărcările din căutare se salvează implicit în Descărcări; **Răsfoiește** (Alt+R) alege alt folder. Progresul apare în coloana Stare a rezultatului, iar focusul rămâne în listă.
 
-**Anunțuri de progres la 10%.** Pe pagina Căutare, progresul se anunță automat la fiecare 10%, fără nicio setare: la căutare („Căutare: 10 la sută”, „20 la sută” ...), la deschiderea unui playlist sau canal, la descărcări și **la pregătirea redării**: de la Redare (sau P / N) până când clipul începe să se audă. Se anunță „Se pregătește...” o singură dată, apoi doar procentele („10 la sută”, „20 la sută” ... „90 la sută”), apoi „Se redă: ...” cu titlul. Așa se face pe orice platformă, în playlist-uri și canale. Pregătirea nu raportează un procent real, așa că progresul se estimează după timpul obișnuit (aproximativ 14 secunde la YouTube, 6 secunde la YouTube Music, 2 secunde la eteatru.ro, 5 secunde la celelalte platforme) și rămâne la 90% dacă durează mai mult. **În timpul redării nu se anunță niciun procent.** Setarea din Instrumente → Anunțuri de progres rămâne valabilă pentru paginile Descărcare și Conversie.
+**Anunțuri de progres la 10%.** Pe pagina Căutare, progresul se anunță automat la fiecare 10%, fără nicio setare: la descărcări și **la pregătirea redării**: de la Redare (sau P / N) până când clipul începe să se audă. Se anunță „Se pregătește...” o singură dată, apoi doar procentele („10 la sută”, „20 la sută” ... „90 la sută”), apoi „Se redă: ...” cu titlul. Așa se face pe orice platformă, în playlist-uri și canale. Pregătirea nu raportează un procent real, așa că progresul se estimează după timpul obișnuit (aproximativ 14 secunde la YouTube, 6 secunde la YouTube Music, 2 secunde la eteatru.ro, 5 secunde la celelalte platforme) și rămâne la 90% dacă durează mai mult. **În timpul redării nu se anunță niciun procent.** Setarea din Instrumente → Anunțuri de progres rămâne valabilă pentru paginile Descărcare și Conversie.
 
 #### Fereastra de redare
 
@@ -294,16 +348,16 @@ Se deschide și primește focusul singură la Redare. Conține imaginea clipului
 | Tastă | Acțiune |
 |---|---|
 | Space | pauză / continuare |
-| Săgeată stânga / dreapta | înapoi / înainte 5 secunde (cu Ctrl: un minut); se anunță poziția, de exemplu „Înainte: 0:15 din 2:51” |
+| Săgeată stânga / dreapta | înapoi / înainte 5 secunde (cu Ctrl: un minut); se anunță poziția, de exemplu „Înainte: 0:15 din 2:51”. Canalele și posturile în direct (TVR Plus, TRM, Radio România) nu se pot derula. |
 | Săgeată sus / jos | volum mai tare / mai încet, din 10 în 10% (volumul se păstrează). Se anunță doar procentele, de exemplu „70 la sută”, fără titlu sau timp. |
 | P / N | clipul anterior / clipul următor, ales aleatoriu dintr-un amestec (vezi mai jos) |
 | T | spune timpul curent |
 | R | repetarea clipului, pornită / oprită („Repetare pornită” / „Repetare oprită”) |
-| F | ecran complet (pornit / oprit); rămâne așa și la clipul următor. **Nu există la YouTube Music și la eteatru.ro** (doar sunet): tasta F nu face nimic și nu anunță nimic, opțiunea lipsește din meniul de clic dreapta, butonul lipsește din bară, dublu-clicul nu face nimic, iar descrierea câmpului „Starea redării” nu mai pomenește F. Dacă ecranul complet era pornit de la un clip anterior, fereastra revine singură la normal când începe o piesă YouTube Music sau un spectacol eteatru.ro. |
-| O | traducere în română, pornit / oprit: subtitrările clipului sau, dacă nu are, textul de pe imagine (OCR). **Nu există la YouTube Music și la eteatru.ro:** tasta O nu face nimic și nu anunță nimic, „Traducere în română” lipsește din meniul de clic dreapta, butonul „Traducere (O)” lipsește din bară, iar descrierea câmpului „Starea redării” nu mai pomenește O. O traducere pornită la un clip YouTube rămâne pornită pentru următoarele clipuri cu imagine, dar nu rulează la YouTube Music și eteatru.ro. |
-| Escape (sau Alt+F4) | oprește redarea și închide fereastra; focusul revine în lista de rezultate (sau în arborele „Categorii eteatru.ro”, dacă redarea a pornit de acolo) |
+| F | ecran complet (pornit / oprit); rămâne așa și la clipul următor. **Nu există la YouTube Music, la eteatru.ro, la Radio România și la radioul TRM** (doar sunet): tasta F nu face nimic și nu anunță nimic, opțiunea lipsește din meniul de clic dreapta, butonul lipsește din bară, dublu-clicul nu face nimic, iar descrierea câmpului „Starea redării” nu mai pomenește F. Dacă ecranul complet era pornit de la un clip anterior, fereastra revine singură la normal când începe o piesă YouTube Music sau un spectacol eteatru.ro. |
+| O | traducere în română, pornit / oprit: subtitrările clipului sau, dacă nu are, textul de pe imagine (OCR). **Nu există la YouTube Music, la eteatru.ro, la Radio România și la radioul TRM:** tasta O nu face nimic și nu anunță nimic, „Traducere în română” lipsește din meniul de clic dreapta, butonul „Traducere (O)” lipsește din bară, iar descrierea câmpului „Starea redării” nu mai pomenește O. O traducere pornită la un clip YouTube rămâne pornită pentru următoarele clipuri cu imagine, dar nu rulează la YouTube Music și eteatru.ro. |
+| Escape (sau Alt+F4) | oprește redarea și închide fereastra; focusul revine în lista de rezultate (sau în arborele de categorii, dacă redarea a pornit de acolo) |
 
-Cum funcționează: yt-dlp găsește fluxurile clipului, iar un ffmpeg decodează sunetul (redat prin waveOut). Alt ffmpeg decodează imaginea (640 × 360, 25 de cadre pe secundă), sincronizată după sunet. La YouTube, care nu permite citirea directă a fluxurilor, yt-dlp le descarcă în paralel în fișiere temporare, iar redarea începe înainte de terminarea descărcării. Fișierele temporare se șterg la oprire, la clipul următor și la pornirea programului. Un clip YouTube pornește în aproximativ 10–15 secunde (analiza yt-dlp), iar unul de pe celelalte platforme în câteva secunde. Clipurile fără imagine (de exemplu SoundCloud) se redau doar cu sunet.
+Cum funcționează: yt-dlp găsește fluxurile clipului (la TVR Plus, adresa vine de la site, cu contul dumneavoastră; la TRM, din pagina canalului sau a episodului; la Radio România, fluxul postului sau fișierul episodului), iar un ffmpeg decodează sunetul (redat prin waveOut). Alt ffmpeg decodează imaginea (640 × 360, 25 de cadre pe secundă), sincronizată după sunet. La YouTube, care nu permite citirea directă a fluxurilor, yt-dlp le descarcă în paralel în fișiere temporare, iar redarea începe înainte de terminarea descărcării. Fișierele temporare se șterg la oprire, la clipul următor și la pornirea programului. Un clip YouTube pornește în aproximativ 10–15 secunde (analiza yt-dlp), iar unul de pe celelalte platforme în câteva secunde. Clipurile fără imagine (de exemplu SoundCloud) se redau doar cu sunet.
 
 **Pornire mai rapidă la YouTube Music și eteatru.ro.**
 - **YouTube Music:** doar sunetul se descarcă (fără imagine). Se folosește întâi clientul YouTube „tv_simply”, care dă fluxul fără pauza de 5 secunde cerută de varianta obișnuită, iar ffmpeg citește fișierul pe măsură ce se descarcă (`-seekable 0`), fără să aștepte terminarea lui. Varianta obișnuită pornește doar dacă tv_simply eșuează (de exemplu cu un yt-dlp mai vechi) sau nu aduce date în 7 secunde. Atunci rămâne descărcarea care aduce prima date. Cele două nu pornesc deodată, pentru că se încetinesc reciproc. Măsurat pe aceeași piesă: aproximativ 7 secunde, față de 10,5–13 secunde înainte. Procentele pregătirii se calculează pentru aproximativ 6 secunde.
@@ -317,20 +371,23 @@ Cum funcționează: yt-dlp găsește fluxurile clipului, iar un ffmpeg decodeaz�
    Detaliu tehnic, important pentru citirea în timp real:
    - Verificările de subtitrare și OCR nu folosesc timerul Windows Forms (WM_TIMER). Windows trimite acel mesaj doar când firul interfeței e liber, iar în timpul redării e ocupat cu cadrele, așa că rândurile ar ajunge abia la pauză. Verificările pornesc dintr-un timer de fundal, care trimite fiecare pas pe firul interfeței cu BeginInvoke.
    - Imaginea se desenează cu GDI (StretchDIBits), nu cu GDI+. Pe ecran complet, GDI+ avea nevoie de aproximativ 220 ms pentru un cadru și bloca firul interfeței. Cu GDI durează 13–37 ms, iar firul interfeței rămâne liber cel puțin jumătate din timp.
-2. **OCR pe imagine (dacă clipul nu are subtitrări).** Se anunță „Clipul nu are subtitrări. Se citește și se traduce textul de pe imagine (OCR).”. Un text format doar din cifre (un an, un scor) se citește ca „Text pe imagine: …”, fără traducere.
+2. **OCR pe imagine (dacă clipul nu are subtitrări; la TVR Plus și TRM, direct).** Se anunță „Clipul nu are subtitrări. Se citește și se traduce textul de pe imagine (OCR).”, iar la TVR Plus și TRM doar „Se citește textul de pe imagine.”. Un text format doar din cifre (un an, un scor) se citește ca „Text pe imagine: …”, fără traducere.
 
 Despre OCR: cât timp este pornit, programul ia cam la fiecare 1,5 secunde cadrul curent, îl mărește de 3 ori și recunoaște textul cu motorul OCR inclus în Windows 10/11 (Windows.Media.Ocr). Textul nou se traduce în română prin Google Translate, deci e nevoie de internet. Traducerea apare sus pe imagine, cu galben pe fond închis, pentru cei care văd, și este citită de NVDA/JAWS („Traducere: ...”). Un text care rămâne pe ecran nu se repetă. Dacă e deja în română, se citește așa cum e. Fără internet, se afișează și se citește textul netradus. Nu se adaugă niciun control la Tab. Recunoașterea folosește limbile Windows care au OCR; alte limbi se adaugă din Setări Windows → Oră și limbă → Limbă. Motorul se încarcă la rulare, prin reflecție, așa că programul se compilează în continuare doar cu csc.exe, fără Windows SDK.
 
 **Clipul următor și sugestiile „Up next” (N și automat la sfârșit).** La sfârșitul unui clip, redarea continuă singură, fără să apăsați N. N, butonul „Clipul următor” din bară și meniul de clic dreapta fac același lucru:
 
-- **Bula aceluiași artist și a aceleiași teme se sparge, pe toate platformele** (YouTube, YouTube Music, playlist-uri și canale, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro). Chiar dacă ați căutat un artist, o trupă, un autor sau o temă anume, clipul următor vine dintr-un amestec aleatoriu de:
+- **Bula aceluiași artist și a aceleiași teme se sparge, pe toate platformele** (YouTube, YouTube Music, playlist-uri și canale, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro; la TVR Plus, TRM și Radio România, vezi excepțiile de mai jos). Chiar dacă ați căutat un artist, o trupă, un autor sau o temă anume, clipul următor vine dintr-un amestec aleatoriu de:
   - **sugestii „altceva”**, încărcate în fundal de la pornirea clipului: două căutări pe aceeași platformă, după genuri și teme alese la întâmplare dintr-o listă variată (jazz, blues, reggae, country, gospel, muzică clasică, muzică populară românească, rock românesc, bossa nova, k-pop, coloane sonore etc.), diferite de tema căutată și de artistul curent. Au șanse duble. La eteatru.ro: spectacole luate la întâmplare din tot catalogul;
   - sugestiile platformei pentru clipul curent („Up next”, recomandări), doar cele de la alți artiști și din afara temei. Rezultatele căutării, playlist-ul sau canalul din care ați pornit **nu** se folosesc, pentru că ele sunt chiar bula (căutarea YouTube adaugă și potriviri aproximative, de exemplu „Inana” la „Inna”).
 - **Filtrul:** se scot candidații deja redați (același link sau aceeași piesă de pe alt canal; titlul se compară fără paranteze, de exemplu fără „(Official Video)”), cei ai artistului / canalului / autorului clipului curent și ai ultimelor 6 clipuri (artistul se află din titlu, „Artist - Piesă”, sau din canal, fără „- Topic”, „VEVO”, „Official”), cei care îl pomenesc în titlu și cei care conțin cuvintele temei căutate (de exemplu „manele” la căutarea „manele 2025”; nu contează cuvinte ca „muzică”, „official”, „live”, „mix” sau numerele). Doar dacă nu rămâne nimic, se renunță la filtrul de artist și temă, dar tot fără repetări. Excepții: repetarea pornită cu R reia clipul curent, iar părțile unui spectacol eteatru.ro se ascultă în ordine. Exemplu verificat: după „INNA - Morenito”, N a ales pe rând gospel, country și reggae.
 - **Excepție, albumele, playlist-urile și canalele** (toate platformele, inclusiv YouTube Music și „YouTube, playlist-uri și canale”, fără eteatru.ro): când redarea pornește dintr-un album, playlist sau canal deschis (sau direct cu Redare pe el), N și sfârșitul clipului trec la elementul următor **în ordinea exactă din listă**, până la ultimul. Abia după ultimul element (sau la N pe ultimul) urmează amestecul aleatoriu din afara bulei, fără repetări. Un clip pornit direct din rezultatele căutării trece imediat la amestec. Exemple verificate: EP-ul YouTube Music „Yalla (Remixes)” s-a redat în ordine, iar după ultima piesă N a ales „Muzică populară românească de petrecere”; un playlist YouTube de muzică clasică s-a redat în ordine (Pachelbel, Bach, Beethoven).
 - **Excepție, părțile unui spectacol eteatru.ro:** se ascultă în ordine (Partea 1, apoi Partea 2...). Abia după ultima parte urmează amestecul.
 - **Excepție, categoriile eteatru.ro** (redare pornită din arborele „Categorii eteatru.ro”, oricare categorie sau subcategorie, de exemplu „Toate poveștile”): după părțile spectacolului curent, următorul spectacol se alege **la întâmplare doar din categoria aleasă**, fără spectacolele deja ascultate în sesiune (cu R pornit se repetă spectacolul curent). Când s-au ascultat toate, se anunță „Ați ascultat toate spectacolele din această categorie.”. Exemplu verificat: în „Premiere 2026” (10 spectacole), după „1928. Generația Hertz”, N a ales pe rând „Cu capu-n nori”, „Raiul pe pământ”, „Vinovații” și „Alexandru Baltaga”, toate din categorie, fără repetări.
-- **Sugestiile** se încarcă în fundal, fără anunțuri, chiar de la pornirea fiecărui clip.
+- **Excepție, TVR Plus:** episoadele unei emisiuni și canalele în direct merg în ordinea de pe site. Din arborele „Categorii TVR Plus”, după emisiunea curentă urmează alta, la întâmplare, din aceeași categorie. Altfel, urmează filme, teatru și concerte la întâmplare din catalogul TVR Plus.
+- **Excepție, TRM:** la fel, episoadele și canalele în direct merg în ordinea de pe site, iar din arborele „Categorii TRM” urmează altă emisiune din aceeași categorie. Altfel, urmează alte emisiuni TRM la întâmplare, de la episodul cel mai nou: radio după radio, televiziune după televiziune.
+- **Excepție, Radio România:** episoadele merg în ordinea de pe site, iar posturile în ordinea din grupul lor. Din arborele „Categorii Radio România” urmează altă emisiune din aceeași categorie; altfel, alte emisiuni Radio România la întâmplare, de la episodul cel mai nou.
+- **Sugestiile** se încarcă în fundal, fără anunțuri, chiar de la pornirea fiecărui clip. La YouTube și YouTube Music, aceleași sugestii se folosesc pentru mai multe clipuri la rând, iar într-un album sau playlist se cer abia la ultimul element, ca să plece mai puține cereri.
 - **Lista de redare:** clipul ales se pune imediat după cel curent, deci P revine la clipul de dinainte.
 - **Anunțurile** rămân scurte: „Se pregătește...”, apoi doar procentele, apoi „Se redă: titlul”. Doar dacă sugestiile nu sunt gata încă, se aude o dată „Se caută clipul următor...”.
 
@@ -343,13 +400,16 @@ Sursa sugestiilor, pe platforme:
 | SoundCloud | recomandările piesei (`/recommended`, prin yt-dlp) |
 | Dailymotion | clipurile asemănătoare din API-ul public (`/video/ID/related`) |
 | PeerTube, Internet Archive | o căutare pe aceeași platformă, după primele cuvinte din titlu |
+| TVR Plus | episoadele emisiunii, respectiv canalele în direct, în ordinea de pe site; din categoriile arborelui: apoi altă emisiune la întâmplare din aceeași categorie. Altfel: filme, teatru și concerte la întâmplare din catalogul TVR Plus. Un canal în direct întrerupt nu trece singur la alt canal. |
+| TRM | episoadele emisiunii, respectiv canalele sau posturile în direct, în ordinea de pe site; din categoriile arborelui: apoi altă emisiune la întâmplare din aceeași categorie. Altfel: alte emisiuni TRM la întâmplare (radio sau televiziune, ca emisiunea curentă). O transmisiune în direct întreruptă nu trece singură la alta. |
+| Radio România | episoadele emisiunii, respectiv posturile din același grup; apoi altă emisiune la întâmplare (din arbore: din aceeași categorie). Un post întrerupt nu trece singur la altul. |
 | eteatru.ro | întâi părțile spectacolului, în ordine; din categoriile arborelui: un spectacol la întâmplare din aceeași categorie. Altfel, un amestec: spectacolele propuse pe pagina spectacolului și spectacole luate la întâmplare din tot catalogul, fără autorul curent și fără autorii ultimelor spectacole. Un spectacol retras de pe site se sare singur. |
 
 **Repetarea (tasta R).** Spune „Repetare pornită” sau „Repetare oprită” și se găsește și în meniul de clic dreapta de pe imagine („Repetare”, bifat cât e pornită). Cât timp e pornită, la sfârșit clipul pornește din nou de la început, în loc să treacă la următorul. Câmpul „Starea redării” arată „Repetare.”. Repetarea se oprește la R, la trecerea la alt clip (P / N) sau la închiderea ferestrei de redare.
 
 Pauza și oprirea se pot face și cu butoanele de pe pagină, „Pauză sau continuare” (Alt+U) și „Oprește redarea” (Alt+O), sau din meniul Fișier. Scurtăturile Ctrl+P și Ctrl+Shift+P nu mai există.
 
-**Istoricul căutărilor se șterge la ieșire.** La închiderea programului se șterg termenul căutat, rezultatele, playlist-urile și canalele deschise, lista de redare și toate liniile despre căutări din jurnal. Programul nu scrie căutările pe disc; în `setari.ini` rămân doar modul de căutare, numărul de rezultate, folderul de destinație și volumul.
+**Istoricul căutărilor se șterge la ieșire.** La închiderea programului se șterg termenul căutat, rezultatele, playlist-urile și canalele deschise, lista de redare și toate liniile despre căutări din jurnal. Programul nu scrie căutările pe disc; de pe pagina Căutare, în `setari.ini` rămân doar folderul de destinație, volumul redării și opțiunile înregistrării (formatul, calitatea, rezoluția). Platforma aleasă nu se păstrează: la pornire, căutarea începe cu „Toate platformele odată”.
 
 Bilibili, Niconico, Google Video și Yahoo au și ele căutare în yt-dlp. La test, însă, n-au dat rezultate sau au refuzat cererile, așa că nu sunt în listă.
 
@@ -385,12 +445,12 @@ date\instrumente\yt-dlp.exe --list-extractors
 Câteva limite de reținut:
 
 - Nu se pot descărca serviciile cu protecție DRM: Netflix, Spotify, Deezer, Disney+ și altele similare.
-- Conținutul privat sau care cere autentificare (Facebook sau Instagram privat, cursuri plătite) nu funcționează încă. Pentru asta ar trebui adăugată în aplicație opțiunea de folosire a cookie-urilor din browser.
+- Conținutul privat sau care cere autentificare (Facebook sau Instagram privat, cursuri plătite) nu funcționează. Programul nu folosește conturile sau cookie-urile din browser. Singurul cont din program este cel TVR Plus, doar pentru vizionare.
 - Pentru site-urile fără suport dedicat, yt-dlp încearcă un extractor generic, care găsește uneori videoclipul inclus în pagină.
 
-### Site-uri cu suport propriu în program: eteatru.ro
+### Site-uri cu suport propriu în program: eteatru.ro, TVR Plus, TRM și Radio România
 
-Unele site-uri nu sunt cunoscute de yt-dlp. Pentru ele, programul are un strat propriu, `src\SiteSupport.cs`, care citește pagina înaintea lui yt-dlp:
+Unele site-uri nu sunt cunoscute de yt-dlp. Pentru ele, programul are un strat propriu, `src\SiteSupport.cs`, care citește pagina înaintea lui yt-dlp. La eteatru.ro funcționează astfel (pentru TVR Plus, TRM și Radio România, vezi secțiunile lor):
 
 - Fiecare site are un „handler” (interfața `ISiteHandler`): primește adresa și întoarce titlul paginii și adresele directe ale fișierelor.
 - yt-dlp descarcă apoi aceste fișiere ca de obicei, cu formatul, calitatea, folderul și anunțurile alese.
@@ -409,7 +469,7 @@ Unele site-uri nu sunt cunoscute de yt-dlp. Pentru ele, programul are un strat p
 - **În pagina Căutare, categoriile:** la sursa eteatru.ro apare arborele „Categorii eteatru.ro” (Alt+G), cu tot catalogul site-ului pe categorii și subcategorii (vezi secțiunea Căutare). Enter pe un spectacol deschide meniul cu „Redare” deja selectat, deci Enter, Enter pornește redarea. Catalogul se citește o dată, la pornirea programului. La fiecare pornire se aude o dată rezultatul verificării, doar pe pagina Căutare, cu sursa eteatru.ro: „Catalog actualizat: N spectacole noi.” sau „Catalog verificat: nu au apărut spectacole noi.”.
 - **În pagina Căutare:** eteatru.ro este o sursă de căutare (vezi secțiunea Căutare), cu toate acțiunile din meniul rezultatelor:
   - **Redare** citește pagina spectacolului și pornește prima parte în fereastra de redare. E doar sunet, cu anunțurile scurte de pregătire („Se pregătește...” și procentele). Durata, care lipsește din fișierele directe, se află cu ffprobe, ca să meargă bara de derulare și timpul.
-  - **N și sfârșitul unei părți:** urmează partea următoare a spectacolului. După ultima parte, sau dacă spectacolul are o singură parte, urmează spectacolele propuse pe pagina lui, iar cele deja ascultate în sesiunea curentă se sar.
+  - **N și sfârșitul unei părți:** urmează partea următoare a spectacolului. După ultima parte, sau dacă spectacolul are o singură parte, urmează un amestec de spectacole propuse pe pagina lui și spectacole la întâmplare din tot catalogul (din arborele de categorii: doar din categoria aleasă). Cele deja ascultate în sesiunea curentă se sar.
   - **P și R:** P revine la partea sau spectacolul anterior, iar R repetă partea curentă.
   - **Descărcare cu format** descarcă toate părțile, ca în pagina Descărcare, cu anunțurile doar din procente ale paginii Căutare.
 
@@ -419,6 +479,85 @@ Limitări eteatru.ro:
 - **Paginile fără spectacol:** prima pagină a site-ului și listele de spectacole nu conțin înregistrări. Trebuie deschisă pagina unui spectacol.
 - **Durata:** înregistrările sunt lungi (de exemplu 2 ore și 32 de minute, aproximativ 150 MB pentru „A doua scrisoare pierdută”). Descărcarea durează după viteza conexiunii.
 - **Căutarea site-ului** nu dă rezultate pentru cuvinte foarte scurte (de exemplu „de”). Folosiți cel puțin un cuvânt întreg din titlu sau numele autorului.
+
+### TVR Plus (tvrplus.ro)
+
+TVR Plus este o sursă de căutare, cu arbore de categorii ca eteatru.ro. **Nu se poate descărca:** site-ul nu oferă descărcare, iar termenii lui interzic copierea fără acordul TVR. De aceea „Descărcare cu format” lipsește din meniu. Pentru uz personal există înregistrarea (vezi „Înregistrare audio / video”).
+
+- **Fără cont** merg căutarea, categoriile, Program TV, listele de episoade și anunțul noutăților. **Redarea cere un cont gratuit**, ca pe site.
+- **Autentificarea.** La prima redare (sau din **Contul meu → Intră în cont**) se deschide o fereastră cu Email și Parolă, ca pe site: le scrieți, apăsați Enter, iar redarea pornește. Parola se trimite doar la TVR Plus, prin HTTPS, și nu se păstrează.
+- **Conturile făcute cu Google sau Apple:** „Continuă cu Google sau Apple (în browser)” deschide site-ul cu un cod deja completat. Dacă sunteți conectat acolo, codul se confirmă singur; programul verifică la 5 secunde și închide fereastra.
+- **„Creează cont”** face înscrierea gratuită direct din program, cu aceleași câmpuri și reguli ca pe site: prenume, nume, email, parolă (cel puțin 8 caractere, cu literă mică, literă mare și cifră) și cele două acorduri, nebifate la început. Apoi contul este deja conectat. Dacă TVR Plus cere confirmarea adresei, linkul se deschide din mesajul primit pe email.
+- **„Ai uitat parola?”** cere adresa de email, iar TVR Plus trimite acolo mesajul pentru o parolă nouă.
+- **Contul rămâne conectat** la pornirile următoare. Se păstrează în `date\tvrplus_cont.dat`, criptat pentru utilizatorul Windows curent, deci pe alt calculator trebuie o nouă autentificare. Deconectarea: Contul meu → Deconectare.
+- **Contul meu** este primul element din „Categorii TVR Plus” și spune dacă sunteți conectat și cu ce adresă. Enter, tasta Aplicații, Shift+F10 sau clic dreapta deschid opțiunile, cu numele de pe site; săgețile le parcurg, Enter alege, iar Escape revine în arbore.
+  - Neconectat: **Intră în cont**, **Creează cont**, **Ai uitat parola?** și **Continuă cu Google sau Apple (în browser)**.
+  - Conectat: **Setări cont** și **Gestionează profilurile** deschid pagina respectivă a site-ului în browser (acolo conectarea este separată de cea din program). **Lista mea** aduce în Rezultate emisiunile salvate pe site, iar Escape revine la rezultatele dinainte. **Autorizează dispozitiv** cere codul de 6 cifre afișat pe televizor și îl conectează la cont. **Deconectare** scoate imediat contul din program.
+  - „Planul tău” și „Achizițiile tale” nu apar, la fel ca pe site, pentru că tot conținutul TVR Plus este gratuit.
+- **Categorii TVR Plus (Alt+G):** Contul meu, apoi Prima pagină, Explorează, În direct și Eurovision, în ordinea de pe site, iar la sfârșit Program TV. Săgeată dreapta pe o emisiune îi citește episoadele; Enter pe o emisiune, un episod sau un canal deschide meniul cu „Redare” selectată.
+- **Program TV**, ultima categorie din arbore, are datele și structura de pe site: grupurile de canale (generaliste, tematice, regionale, pentru românii de peste hotare), canalele, zilele („Astăzi, 16 decembrie, 29 de programe”, apoi zilele următoare, până la 7, cât a publicat TVR) și programele în ordinea orei.
+  - Programul difuzat acum începe cu „Acum” și spune până la ce oră ține, iar cel de după el începe cu „Urmează”. Se recalculează după ceas, la fiecare pas prin listă. Orele sunt cele din România.
+  - Programul unui canal se citește la deschiderea lui cu Săgeată dreapta și se aude direct ce este acum și ce urmează. Dacă programul aplicației rămâne deschis până a doua zi, se citește din nou la următoarea deschidere a canalului.
+  - Enter pe „Acum” deschide meniul cu „Redare” pentru canalul în direct (cu cont, ca orice redare). Enter pe un program viitor spune când începe, iar pe unul trecut, că s-a încheiat.
+  - Ziua TV ține de la 06:00 la 06:00, ca pe site: programele de după miezul nopții sunt la sfârșitul zilei precedente. Unele canale (de exemplu TVR Craiova, TVR Târgu Mureș și TVR Moldova) pot să nu aibă programul publicat; atunci se spune acest lucru.
+- **În Rezultate:** căutarea găsește numele emisiunilor și rubricile din catalog („teatru” aduce piesele din „TEATRU TV”). Enter pe o emisiune îi arată episoadele, iar Escape revine; pe un film, un episod sau un canal, Enter deschide meniul cu „Redare” selectată.
+- **Redarea** este cu imagine, deci F și O există; O citește direct textul de pe imagine (OCR), cu anunțul „Se citește textul de pe imagine.”; textul în altă limbă se traduce în română. Transmisiunile în direct nu se pot derula.
+- **Anunțul catalogului**, o dată pe pornire, doar pe Căutare cu TVR Plus ales: „Catalog actualizat: 2 emisiuni noi, episoade noi la 5 emisiuni.” sau „Catalog verificat: nu au apărut emisiuni sau episoade noi.”. Regulile sunt cele de la eteatru.ro: catalogul se citește în fundal la pornire (sau la prima alegere a sursei, dacă atunci nu era internet), fără reîmprospătare periodică, iar anunțul se aude imediat dacă sunteți deja acolo, altfel la intrarea pe pagină, la alegerea sursei sau la revenirea din redare. Lista se ține în `date\tvrplus_catalog.txt` și se salvează abia după anunț. Program TV nu intră în această verificare.
+- **Adresele TVR Plus** lipite pe pagina Descărcare nu se descarcă: programul spune că site-ul nu permite descărcarea.
+- **Limitele site-ului:** un cont se poate folosi pe cel mult două dispozitive deodată, iar unele emisiuni sunt disponibile doar în Uniunea Europeană.
+
+### TRM (Teleradio-Moldova)
+
+TRM, radiodifuzorul public al Republicii Moldova, este o sursă de căutare, cu arbore de categorii ca eteatru.ro și TVR Plus. Datele vin de pe moldova1.md, radiomoldova.md și trm.md. **Totul merge fără cont.** Programul oferă redarea și înregistrarea; „Descărcare cu format” lipsește din meniu.
+
+- **Categorii TRM (Alt+G)** are trei părți:
+  - **În direct:** Televiziune (Moldova 1, Moldova 2) și Radio (Radio Moldova, Radio Moldova Tineret, Radio Moldova Muzical, Radio Moldova Comrat).
+  - **Emisiuni:** Moldova 1 și Radio Moldova, în ordinea de pe site. Săgeată dreapta pe o emisiune îi citește toate episoadele, cele mai noi primele; la o emisiune cu peste o mie de episoade (de exemplu „Mesager”) durează câteva secunde. Emisiunile fără niciun episod nu se arată. O emisiune care există și la televiziune, și la radio are „(radio)” după titlul celei de radio. Unele emisiuni au titlul în rusă sau în ucraineană, ca pe site.
+  - **Program TV și radio:** canalele, zilele (de astăzi până duminică, pentru că TRM publică grila săptămânii curente) și programele, cu „Acum” și „Urmează”, ca la TVR Plus. Se citește doar când deschideți canalul. Enter pe „Acum” deschide meniul cu „Redare” pentru transmisiunea în direct. Pentru Radio Moldova Comrat, TRM nu publică programul.
+- **Redarea:** Moldova 1, Moldova 2 și emisiunile TV sunt cu imagine, deci F și O există (O citește textul de pe imagine, OCR). Posturile și emisiunile de radio sunt doar cu sunet, fără F și O, ca la eteatru.ro. Transmisiunile în direct nu se pot derula; episoadele da.
+- **Adresa transmisiunii** se citește din pagina TRM la fiecare redare, deci o adresă schimbată de TRM nu cere, de obicei, o versiune nouă a programului.
+- **În Rezultate:** căutarea găsește numele emisiunilor și al canalelor din catalog (căutarea de pe site găsește doar știri). Enter pe o emisiune îi arată episoadele, iar Escape revine.
+- **Anunțul catalogului**, o dată pe pornire, doar pe Căutare cu TRM ales, cu aceleași reguli și mesaje ca la TVR Plus: „Catalog actualizat: o emisiune nouă, episoade noi la 3 emisiuni.” sau „Catalog verificat: nu au apărut emisiuni sau episoade noi.”. Lista se ține în `date\trm_catalog.txt`.
+- **Adresele TRM lipite pe pagina Descărcare** nu au suport propriu în program.
+
+### Radio România
+
+Posturile Societății Române de Radiodifuziune sunt o sursă de căutare, cu arbore de categorii ca eteatru.ro, TVR Plus și TRM. Datele vin de pe site-ul fiecărui post și de pe podcast.srr.ro. **Totul merge fără cont** și are doar sunet, deci F și O nu există.
+
+- **Categorii Radio România (Alt+G)** are trei părți:
+  - **În direct**, 30 de posturi: „Toate posturile”, apoi „Posturi naționale” (Actualități, Cultural, Muzical, Antena Satelor, 3net, Tezaur), „Posturi internaționale” (Radio România Internațional 1, 2 și 3, Radio Chișinău), „Posturi regionale” (București, Brașov, Cluj, Constanța FM și Folclor, Oltenia Craiova, Iași FM și AM, Reșița, Târgu Mureș, Timișoara FM și AM, Arad, Bacău, posturile în limba maghiară, Conviețuiri) și „Radio Vacanța” (Fresh, Gold, Nostalgia).
+  - **Emisiuni:** pe posturi, ca pe podcast.srr.ro. Săgeată dreapta pe o emisiune îi citește episoadele, cele mai noi primele; site-ul arată cel mult ultimele 100. Emisiunile fără niciun episod nu se arată.
+  - **Program radio:** posturile, zilele și programele, cu „Acum” și „Urmează”. Se citește doar când deschideți postul. Enter pe „Acum” deschide meniul cu „Redare” pentru postul în direct. O descriere lungă apare scurtată în arbore; Enter pe un alt program o spune pe toată. Știrile și rubricile dintr-o emisiune mai lungă au „În cadrul emisiunii …”.
+- **Posturile cu program publicat:** Actualități, Cultural, Muzical, Antena Satelor, Cluj, Iași FM și AM, Reșița, Târgu Mureș, Timișoara FM și AM. La 17 decembrie 2026, celelalte nu publicau un program scris pe site. Pentru unele dintre ele se arată emisiunea difuzată acum, dacă Radio România o anunță în panoul „Ascultă live”.
+- **Descărcarea:** „Descărcare cu format” apare doar la episoadele la care și site-ul are butonul „Descarcă” (de exemplu „Smart Box”). Posturile în direct și celelalte episoade se pot asculta și înregistra.
+- **Adresele de ascultare** sunt cunoscute de program. Dacă una nu mai răspunde, se caută cea nouă în pagina postului.
+- **În Rezultate:** căutarea găsește numele posturilor și al emisiunilor din catalog. Enter pe o emisiune îi arată episoadele, iar Escape revine.
+- **Anunțul catalogului**, o dată pe pornire, doar pe Căutare cu Radio România ales, cu aceleași mesaje ca la TVR Plus și TRM. Lista se ține în `date\radioromania_catalog.txt`.
+
+### Înregistrare audio / video (TVR Plus, TRM, Radio România)
+
+Înregistrarea pornește din **fereastra de redare**: porniți redarea unui canal, a unui post, a programului „Acum” sau a unui episod (din Rezultate, din Categorii sau din Program), apoi alegeți una dintre variante:
+
+1. **Direct din redare, cu Tab.** După „Starea redării”, Tab ajunge la butonul **„Înregistrare audio”** sau **„Înregistrare video”**. Programul alege singur: la posturile și emisiunile de radio sau la orice flux fără imagine, audio; la televiziune și la emisiunile cu imagine, video. Enter sau Space pornește înregistrarea, fără altă fereastră, iar butonul devine „Oprire înregistrare audio / video”. Urmează la Tab **„Pauză înregistrare”** (devine „Reluare înregistrare”), **„Previzualizare”** și **„Salvare ca...”**. Înainte de pornire, lângă „Înregistrare” se află doar **„Opțiuni”** (anunțat „Opțiuni înregistrare audio” sau „video”); el dispare la pornire și revine după ce înregistrarea este salvată. Pe aceste butoane Space apasă butonul; celelalte taste (săgeți, P, N, T, R, F, O, I, Escape) rămân ale redării. Previzualizarea se vede și se aude în fereastra de redare. „Starea redării” spune și durata înregistrată.
+2. **Fereastra de înregistrare**, cu filele Audio și Video: tasta **I**, clic dreapta → „Înregistrare audio / video...” sau butonul cu punct roșu din bara de jos. Se deschide direct pe fila potrivită, Audio sau Video. Dacă o înregistrare este deja pornită din redare, fereastra o arată pe aceea.
+
+La celelalte platforme butoanele, tasta și opțiunea nu există, iar Tab rămâne doar pe „Starea redării”. Se înregistrează ce se redă în acel moment; la un episod, de la începutul lui, oriunde ați ajuns cu redarea. Înregistrarea este pentru **uz personal**. Termenii TVR Plus interzic copierea conținutului fără acordul TVR; respectarea lor și a dreptului de autor ține de dumneavoastră.
+
+- **Fereastra** are două file, Audio și Video (Săgeată stânga / dreapta sau Ctrl+Tab), cu aceleași butoane: **Înregistrare** (devine „Oprire înregistrare”), **Opțiuni** (doar înainte de pornire), **Pauză** (devine „Reluare”), **Previzualizare** și **Salvare ca...**. Urmează formatul ales, starea, fișierul propus la salvare și Închide. La radio, fila Video spune că sursa transmite doar sunet.
+- **Redarea continuă** cât timp înregistrați și se poate opri fără să afecteze înregistrarea: Escape în fereastra de redare o închide doar pe ea. O înregistrare pornită cu butonul de la Tab continuă atunci în fereastra de înregistrare, care apare singură. Dacă era deja oprită, dar nesalvată, programul întreabă dacă o salvați. Pauza, volumul și derularea redării nu schimbă înregistrarea. Dacă redarea trece la alt clip, se înregistrează în continuare cel ales (butoanele lui rămân la Tab până îl salvați, chiar dacă noul clip este de pe altă platformă), iar focusul rămâne în fereastra de înregistrare. I readuce în față fereastra unei înregistrări în curs. La închiderea ei, focusul revine în fereastra de redare, dacă este deschisă.
+- **Opțiuni** se află doar lângă butonul de pornire, deci formatul se alege înainte de înregistrare. Deschide o fereastră cu două liste și butoanele **Salvează** (Enter) și **Anulează** (Escape, fără nicio schimbare). Alegerile se țin minte separat pentru audio și pentru video, în `setari.ini`, și nu schimbă paginile Descărcare și Conversie.
+  - **Audio:** formatul (MP3, M4A, AAC, OPUS, OGG, WAV, FLAC) și calitatea (320, 256, 192, 160, 128 sau 96 kbps; nu se aplică la WAV și FLAC). Cât timp nu ați salvat nimic în Opțiuni, se folosește formatul de pe pagina Conversie (implicit MP3, 320 kbps) sau, dacă acolo este ales un format video, cel audio de pe pagina Descărcare.
+  - **Video:** formatul (MP4, MKV, WEBM, MOV, AVI, FLV) și rezoluția (Original, 1080p, 720p, 480p, 360p), cel mult cât oferă sursa. MP4, MKV, MOV și FLV păstrează imaginea neschimbată; WEBM și AVI o recodează, deci salvarea durează mai mult. La fel și o rezoluție pe care sursa nu o are: se obține la salvare, prin micșorare. Cât timp nu ați salvat nimic în Opțiuni, formatul este MP4, iar rezoluția este cea de pe pagina Descărcare, dacă acolo este ales Video, altfel cea de pe pagina Conversie, dacă formatul ales este video; altfel Original.
+  - După salvare, „Opțiuni” revine: puteți alege alt format și salva din nou aceeași înregistrare cu „Salvare ca...”.
+- **Pauza** nu lasă gol în fișier. La o transmisiune în direct, ce se difuzează în timpul pauzei lipsește; la un episod, înregistrarea continuă de unde a rămas.
+- **Episoadele se înregistrează în timp real:** un episod de o oră durează o oră. La sfârșitul lui, înregistrarea se oprește singură și așteaptă să fie salvată.
+- **Previzualizarea** redă ce s-a înregistrat, în pauză sau după oprire; Ctrl+Săgeată stânga / dreapta derulează 10 secunde. Cât timp ascultați previzualizarea, redarea obișnuită a programului stă în pauză, apoi continuă singură.
+- **Oprirea nu salvează nimic.** După „Oprire înregistrare”, ce s-a înregistrat rămâne păstrat temporar: îl puteți asculta sau vedea cu „Previzualizare” și îl scrieți pe disc cu „Salvare ca...”.
+- **„Salvare ca...”** propune folderul pentru descărcări de pe pagina Căutare (implicit Descărcări) și numele emisiunii. Apăsat în timpul înregistrării, aceasta continuă cât alegeți locul și se oprește abia când confirmați; dacă renunțați, nu se schimbă nimic. După salvare puteți salva din nou. Dacă salvarea nu reușește, înregistrarea rămâne și se poate salva în altă parte.
+- **Numele fișierului** este doar numele emisiunii (cea difuzată acum sau cea a episodului), fără dată și oră; dacă nu se cunoaște, numele canalului sau al postului. Dacă fișierul există deja, se adaugă (1), (2) și așa mai departe.
+- **O singură înregistrare odată.** Dacă internetul se întrerupe, programul reîncearcă și continuă în același fișier; ce s-a difuzat între timp lipsește.
+- **Înregistrarea nesalvată nu se pierde fără întrebare.** La închiderea ferestrei sau a programului și la începerea altei înregistrări, programul întreabă: Da deschide „Salvare ca...”, Nu renunță la ea și șterge fișierele temporare, Anulare lasă totul cum era. Dacă renunțați la „Salvare ca...”, închiderea se oprește și ea. Aceeași întrebare apare și în timpul unei înregistrări în curs.
+- **Calculatorul** nu intră singur în repaus cât timp se înregistrează. Fișierele temporare se șterg la începerea altei înregistrări și la închiderea ferestrei; până atunci ocupă loc pe disc.
 
 ## 9. Comenzi rapide
 
@@ -440,10 +579,19 @@ Lista completă este și în aplicație, la Ajutor → Comenzi rapide (F1).
 | Enter (în lista de rezultate) | meniul cu acțiuni: Redare, Descărcare cu format (Audio / Video); „Redare” e deja selectată, deci Enter, Enter pornește redarea |
 | Tasta Aplicații / Shift+F10 (în lista de rezultate, și pe playlist-uri și canale) | același meniu, cu „Redare” selectată |
 | Alt+G (pagina Căutare, doar la eteatru.ro) | Categorii eteatru.ro: săgețile parcurg, Săgeată dreapta intră, Săgeată stânga / Escape revin; Enter pe un spectacol: meniul cu „Redare” selectată |
-| Enter pe un playlist / canal; Escape (lista de rezultate) | deschide clipurile; înapoi la rezultatele anterioare |
-| Escape în câmpurile de text, în lista de rezultate și în arborele „Categorii eteatru.ro” | fără sunetul de eroare („ding”): tasta se oprește în fereastra principală (`ProcessCmdKey`) înainte să ajungă la control |
-| Fereastra de redare: Space; Săgeată stânga / dreapta (cu Ctrl: un minut); Săgeată sus / jos; P / N; T; R; F; O; Escape | pauză; derulare; volum (anunțat doar în procente); clipul anterior / următor (în album, playlist sau canal: în ordine, apoi amestec aleatoriu; altfel amestec aleatoriu); timpul; repetarea clipului; ecran complet; traducere în română (subtitrări sau OCR); închide. F și O nu există la YouTube Music și eteatru.ro. |
+| Alt+G (pagina Căutare, doar la TVR Plus) | Categorii TVR Plus: la fel; Săgeată dreapta pe o emisiune îi arată episoadele; primul element este Contul meu, iar ultimul Program TV |
+| Alt+G (pagina Căutare, doar la TRM) | Categorii TRM: În direct, Emisiuni, Program TV și radio; Săgeată dreapta pe o emisiune îi arată episoadele |
+| Alt+G (pagina Căutare, doar la Radio România) | Categorii Radio România: În direct, Emisiuni, Program radio; Săgeată dreapta pe o emisiune îi arată episoadele |
+| Enter pe un playlist / canal / emisiune TVR Plus, TRM sau Radio România; Escape (lista de rezultate) | deschide clipurile sau episoadele; înapoi la rezultatele anterioare |
+| Escape în câmpurile de text, în lista de rezultate și în arborele de categorii | fără sunetul de eroare („ding”): tasta se oprește în fereastra principală (`ProcessCmdKey`) înainte să ajungă la control |
+| Fereastra de redare: Space; Săgeată stânga / dreapta (cu Ctrl: un minut); Săgeată sus / jos; P / N; T; R; F; O; I; Escape | pauză; derulare; volum (anunțat doar în procente); clipul anterior / următor (în album, playlist sau canal: în ordine, apoi amestec aleatoriu; altfel amestec aleatoriu); timpul; repetarea clipului; ecran complet; traducere în română (subtitrări sau OCR); fereastra de înregistrare audio / video (doar la TVR Plus, TRM și Radio România); închide. F și O nu există la YouTube Music, eteatru.ro, Radio România și la radioul TRM. |
+| Tab în fereastra de redare (TVR Plus, TRM, Radio România) | Înregistrare audio sau video, ales automat, și Opțiuni; după pornire: Oprire înregistrare, Pauză / Reluare înregistrare, Previzualizare, Salvare ca. Enter sau Space apasă butonul |
+| Fereastra Înregistrare: Alt+N; Alt+P / Alt+R; Alt+V; Alt+O; Alt+S; Ctrl+Săgeată stânga / dreapta; Escape | pornește / oprește înregistrarea; pauză / reluare; previzualizare; Opțiuni (înainte de pornire); Salvare ca; derularea previzualizării cu 10 secunde; închide |
+| Opțiuni înregistrare: Alt+F; Alt+C (audio) / Alt+R (video); Enter sau Alt+S; Escape sau Alt+A | formatul; calitatea / rezoluția; salvează opțiunile; renunță |
 | Ctrl+U | actualizează componentele |
+| Ctrl+S | salvează jurnalul |
+| Enter pe „Contul meu” (Alt+G la TVR Plus, primul element) | opțiunile contului: Intră în cont, Creează cont, Ai uitat parola?; după conectare, Setări cont, Lista mea, Gestionează profilurile, Autorizează dispozitiv, Deconectare |
+| Meniul Ajutor → Verifică actualizările programului (Alt+J, apoi V) | caută o versiune nouă a programului |
 
 ## 10. Folosire cu mouse-ul sau touchpad-ul
 
@@ -456,12 +604,13 @@ Toate funcțiile se pot folosi și cu mouse-ul, ca într-un player sau convertor
   - Clipul anterior, Redare / Pauză, Clipul următor;
   - timpul curent și durata;
   - Mut și bara de volum (clic sau tragere);
-  - Traducere (O) și Ecran complet (F); aceste două butoane lipsesc la YouTube Music și eteatru.ro.
+  - Înregistrare (I), butonul cu punct roșu, doar la TVR Plus, TRM și Radio România;
+  - Traducere (O) și Ecran complet (F); aceste două butoane lipsesc la YouTube Music, eteatru.ro, Radio România și la radioul TRM.
 
-  Este un singur control desenat, fără focus. „Starea redării” rămâne singura oprire de Tab.
+  Este un singur control desenat, fără focus. „Starea redării” rămâne singura oprire de Tab; la TVR Plus, TRM și Radio România urmează butoanele de înregistrare.
 - **Pe imagine:**
   - clic: Redare / Pauză, după ce se vede că nu urmează un dublu-clic;
-  - dublu-clic: Ecran complet (nu și la YouTube Music și eteatru.ro);
+  - dublu-clic: Ecran complet (nu și la YouTube Music, eteatru.ro, Radio România și la radioul TRM);
   - rotița: volumul, din 10 în 10%;
   - clic dreapta: un meniu standard cu toate acțiunile și tastele lor.
 - **Pe ecran complet**, bara și cursorul se ascund după 2,5 secunde fără mișcarea mouse-ului și reapar la orice mișcare.
@@ -484,22 +633,31 @@ Toate funcțiile se pot folosi și cu mouse-ul, ca într-un player sau convertor
 
 ## 11. Ce trimite programul pe internet
 
-Programul nu are cont, nu are reclame și nu colectează și nu trimite date despre utilizator. Se conectează la internet doar pentru ce cereți:
+Programul nu are cont propriu, nu are reclame și nu colectează date despre utilizator. Se conectează la internet pentru ce cereți și, la pornire, pentru cataloagele eteatru.ro, TVR Plus, TRM și Radio România și pentru verificarea versiunilor noi:
 
 - **Descărcare și redare:** adresa clipului ajunge la yt-dlp, care o deschide pe site-ul respectiv (YouTube, Dailymotion etc.), ca un browser.
-- **Căutare:** termenul căutat se trimite la platforma aleasă: YouTube, YouTube Music (interfața de căutare a site-ului music.youtube.com), SoundCloud (prin yt-dlp), API-ul public Dailymotion, Sepia Search (PeerTube), Internet Archive și căutarea site-ului eteatru.ro. Sugestiile „Up next” se cer de la aceeași platformă ca clipul redat.
+- **Căutare:** termenul căutat se trimite la platforma aleasă: YouTube, YouTube Music (interfața de căutare a site-ului music.youtube.com), SoundCloud (prin yt-dlp), API-ul public Dailymotion, Sepia Search (PeerTube), Internet Archive și căutările site-urilor eteatru.ro și TVR Plus. La TRM și Radio România se caută în catalogul deja citit, deci termenul nu pleacă din calculator. Sugestiile „Up next” se cer de la aceeași platformă ca clipul redat.
+- **Cataloage:** la fiecare pornire se citesc cataloagele publice eteatru.ro, TVR Plus, TRM și Radio România, fără date despre utilizator. Programul TV al unui canal se cere de la TVR Plus, TRM sau Radio România doar când deschideți canalul ori postul.
+- **Contul TVR Plus (doar dacă îl folosiți):** emailul și parola, iar la un cont nou și numele, se trimit direct la TVR Plus, prin HTTPS. Parola nu se păstrează. După autentificare, cererile de redare, „Lista mea” și „Autorizează dispozitiv” conțin contul dumneavoastră, ca pe site.
+- **Lista oficială a pieselor:** după descărcarea unei liste de cel mult 100 de piese, numele artistului și al albumului (sau titlul listei) se trimit la Deezer și, dacă e nevoie, la iTunes și MusicBrainz. De la electrecord.ro se citește doar lista lor de produse, fără să se trimită ce ați descărcat.
 - **Traducere (tasta O, în redare):** textul subtitrărilor clipului sau textul recunoscut pe imagine se trimite la Google Translate (translate.googleapis.com), ca să fie tradus în română. Recunoașterea textului de pe imagine (OCR) se face pe calculator, cu motorul din Windows; imaginile nu se trimit nicăieri.
-- **Componente:** yt-dlp, FFmpeg și Deno se descarcă doar din sursele oficiale (GitHub yt-dlp, gyan.dev, GitHub Deno), cu acordul utilizatorului, iar fiecare fișier se verifică cu amprenta SHA-256 publicată de sursă (vezi secțiunea 4).
+- **Versiunea programului:** la pornire, după setarea „Actualizare automată”, programul citește de pe GitHub (api.github.com) ultima versiune publicată. Nu trimite date despre utilizator, doar numele și versiunea programului, ca orice cerere web.
+- **Componente:** yt-dlp, FFmpeg și Deno se descarcă doar din sursele oficiale (GitHub yt-dlp, gyan.dev, GitHub Deno). Prima descărcare se face cu acordul utilizatorului, iar actualizările după setarea „Actualizare automată”; fiecare fișier se verifică cu amprenta SHA-256 publicată de sursă (vezi secțiunea 4).
 
 Istoricul căutărilor nu se scrie pe disc și se șterge la ieșirea din program. Jurnalul (Instrumente → Salvează jurnalul) se salvează doar când îl cereți.
 
 ## 12. Limitări cunoscute
 
+- **YouTube poate refuza toate cererile de pe o conexiune** („Sign in to confirm you're not a bot”), uneori săptămâni la rând. Programul spune atunci: „YouTube refuză deocamdată cererile de pe această conexiune. Încercați mai târziu sau deschideți clipul în browser.”. Programul nu are autentificare la YouTube; celelalte platforme nu sunt afectate.
 - **YouTube refuză uneori temporar** descărcarea sau redarea (eroarea HTTP 403 sau 429), mai ales după multe cereri la rând. De obicei merge din nou după câteva minute. Pentru subtitrări, programul reîncearcă singur de 3 ori.
-- **Traducerea cu O** are nevoie de subtitrări (scrise de autor sau automate) sau de text vizibil pe imagine. Un clip doar vorbit, fără subtitrări, nu are ce traduce. Așa sunt multe clipuri de pe alte platforme decât YouTube. Recunoașterea vorbirii (de exemplu Whisper) nu este inclusă. La YouTube Music și eteatru.ro (doar sunet) tasta O nu există.
+- **Traducerea cu O** are nevoie de subtitrări (scrise de autor sau automate) sau de text vizibil pe imagine. Un clip doar vorbit, fără subtitrări, nu are ce traduce. Așa sunt multe clipuri de pe alte platforme decât YouTube. Recunoașterea vorbirii (de exemplu Whisper) nu este inclusă. La YouTube Music, eteatru.ro, Radio România și radioul TRM (doar sunet) tasta O nu există.
 - **Traducerea are nevoie de internet** și depinde de serviciul Google Translate. Subtitrările automate sunt mai puțin exacte decât cele scrise de autor, deci și traducerea lor.
 - **Programul nu este semnat digital.** La prima pornire, Windows SmartScreen poate afișa „Windows a protejat computerul”; se alege „Mai multe informații”, apoi „Executare oricum”.
 - **Cu JAWS** programul a fost încercat mai puțin decât cu NVDA. Orice problemă de citire este binevenită ca raport.
+- **TVR Plus** cere un cont gratuit și nu permite descărcarea. Redarea și înregistrarea depind de regulile site-ului (cel mult două dispozitive deodată, unele emisiuni doar în Uniunea Europeană).
+- **TRM:** fără descărcare. Uneori site-ul trm.md răspunde greu, iar programul unui canal apare abia după câteva secunde.
+- **Radio România:** programul este cel publicat de fiecare post, deci poate avea greșeli sau zile lipsă. Cele mai multe episoade nu se pot descărca, ca pe site.
+- **Înregistrarea** pornește după câteva secunde, cât durează conectarea la sursă. La televiziunile în direct, îmbinarea de după o pauză poate avea o mică tresărire a imaginii. Înregistrarea oprită, dar nesalvată, există doar temporar: după o oprire forțată a programului sau a calculatorului se pierde.
 - **Nu descarcă** de pe servicii protejate la copiere (Netflix, Spotify, Disney+) și nici conținut privat care cere autentificare.
 
 ## 13. Pașii următori propuși
