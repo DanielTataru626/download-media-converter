@@ -2,13 +2,13 @@
 
 Aplicație desktop portabilă pentru Windows: descarcă media de pe YouTube și alte site-uri (prin yt-dlp) și convertește fișiere locale (prin ffmpeg). A fost construită de la început pentru cititoarele de ecran NVDA și JAWS, dar este pentru toată lumea: se folosește la fel de comod și cu mouse-ul (player cu imagine și bară de control, butoane, clic dreapta pentru meniuri, tragerea linkurilor și a fișierelor în program; vezi secțiunea 10).
 
-> **In English:** Download Media Converter is a free, portable Windows app (Windows 10/11) that downloads audio and video from YouTube and 1,700+ sites, converts local files (including DVD and device presets), searches YouTube, YouTube Music, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro, TVR Plus (watch only, free TVR Plus account required), TRM, the public broadcaster of Moldova (live TV, live radio and shows, play only) and Radio România, the Romanian public radio (31 live stations, schedules and podcasts), plays clips with Romanian translation of subtitles, and records from TVR Plus, TRM and Radio România for personal use. From version 1.1.0 on it updates itself, after a Yes / No question. It is for everyone: built especially for the NVDA and JAWS screen readers and fully usable from the keyboard, and just as comfortable with the mouse (video player with a control bar, buttons, right-click menus, drag and drop). The interface and this documentation are in Romanian. **Download:** [latest release](https://github.com/DanielTataru626/download-media-converter/releases/latest). License: MIT.
+> **In English:** [README in English](README.en.md). Download Media Converter is a free, portable Windows app (Windows 10/11) that downloads audio and video from YouTube and 1,700+ sites, converts local files (including DVD and device presets), searches YouTube, YouTube Music, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro, TVR Plus (watch only, free TVR Plus account required), TRM, the public broadcaster of Moldova (live TV, live radio and shows, play only) and Radio România, the Romanian public radio (31 live stations, schedules and podcasts), plays clips with subtitles translated into the program language, and records from TVR Plus, TRM and Radio România for personal use. From version 1.1.0 on it updates itself, after a Yes / No question. It is for everyone: built especially for the NVDA and JAWS screen readers and fully usable from the keyboard, and just as comfortable with the mouse (video player with a control bar, buttons, right-click menus, drag and drop). The interface is available in 20 languages, including English (translations have not been reviewed by native speakers); this documentation is in Romanian. It is an independent program, not affiliated with the platforms it can access (see section 14). **Download:** [latest release](https://github.com/DanielTataru626/download-media-converter/releases/latest). License: MIT.
 
 **Descărcare:** [ultima versiune](https://github.com/DanielTataru626/download-media-converter/releases/latest) (fișierul `DownloadMediaConverter-portabil.zip`; se dezarhivează și se pornește `Download Media Converter.exe`).
 
-**Versiunea curentă: 2.0.0** (decembrie 2026). Nou în 2.0.0: la TVR Plus, TRM și Radio România, înregistrarea unei transmisiuni în direct pornită în primele 50 de secunde are și începutul redării; procentele de la pregătirea redării se pot debifa din Setări (Numerotare redare), iar atunci redarea pornește în liniște, pe toate platformele; versiunile noi se verifică la fiecare pornire, iar componentele se descarcă în fundal și se instalează doar când nu le folosește nimic; meniul Instrumente a dispărut: opțiunile lui sunt în fereastra **Setări** (Ctrl+virgulă, din meniul Ajutor), iar comenzile în meniul Ajutor; se pot debifa separat actualizarea automată a programului și cea a componentelor, numerotarea la redare și la descărcare, anunțurile de progres și cele de la conversie; progresul se anunță clasic, cu procentul la care s-a ajuns, ca la Windows Update. Nou în 1.1.1: postul „Radio România Regional, Colinde non-stop”, la Radio România, în direct. Nou în 1.1.0: programul se actualizează singur, cu o confirmare Da / Nu (secțiunea 4); platforma TVR Plus (cu un cont gratuit), cu programul TV al canalelor; platforma TRM (Moldova 1, Moldova 2 și posturile Radio Moldova în direct, cu emisiunile și programul lor, fără cont); platforma Radio România (30 de posturi în direct, programul lor și emisiunile cu episoade, fără cont); înregistrarea audio și video de la TVR Plus, TRM și Radio România; conversia audio pornește implicit de la 320 kbps; pornirea direct pe filele Descărcare, Căutare, Conversie; căutarea nu mai are număr limită de rezultate; albumele se numerotează după lista oficială a pieselor; la Conversie se aud doar procentele; calitățile se citesc fără număr de ordine; pagina Căutare pornește mereu de la „Toate platformele odată”; YouTube primește mai puține cereri, iar refuzul lui este explicat în română. Versiunea 1.0.0 (publicată la 8 decembrie 2026) nu se actualizează singură, deci se înlocuiește manual, o singură dată.
+**Versiunea curentă: 2.1.0**. Nou în 2.1.0: interfața în 20 de limbi, cu limba luată la prima pornire din Windows și schimbată din Setări, fila Schimbare limbă; lista de comenzi de la F1 se citește rând cu rând, într-o fereastră care încape pe ecran; sunete noi: harpă la deschiderea și după închiderea completă a programului, cutiuță muzicală mecanică la începutul și sfârșitul operațiilor, cu bife separate în Setări; Setările se deschid cu focusul pe numele filei General. Nou în 2.0.0 (24 decembrie 2026): la TVR Plus, TRM și Radio România, înregistrarea unei transmisiuni în direct pornită în primele 50 de secunde are și începutul redării; procentele de la pregătirea redării se pot debifa din Setări (Numerotare redare), iar atunci redarea pornește în liniște, pe toate platformele; versiunile noi se verifică la fiecare pornire, iar componentele se descarcă în fundal și se instalează doar când nu le folosește nimic; meniul Instrumente a dispărut: opțiunile lui sunt în fereastra **Setări** (Ctrl+virgulă, din meniul Ajutor), iar comenzile în meniul Ajutor; se pot debifa separat actualizarea automată a programului și cea a componentelor, numerotarea la redare și la descărcare, anunțurile de progres și cele de la conversie; progresul se anunță clasic, cu procentul la care s-a ajuns, ca la Windows Update. Nou în 1.1.1: postul „Radio România Regional, Colinde non-stop”, la Radio România, în direct. Nou în 1.1.0: programul se actualizează singur, cu o confirmare Da / Nu (secțiunea 4); platforma TVR Plus (cu un cont gratuit), cu programul TV al canalelor; platforma TRM (Moldova 1, Moldova 2 și posturile Radio Moldova în direct, cu emisiunile și programul lor, fără cont); platforma Radio România (30 de posturi în direct, programul lor și emisiunile cu episoade, fără cont); înregistrarea audio și video de la TVR Plus, TRM și Radio România; conversia audio pornește implicit de la 320 kbps; pornirea direct pe filele Descărcare, Căutare, Conversie; căutarea nu mai are număr limită de rezultate; albumele se numerotează după lista oficială a pieselor; la Conversie se aud doar procentele; calitățile se citesc fără număr de ordine; pagina Căutare pornește mereu de la „Toate platformele odată”; YouTube primește mai puține cereri, iar refuzul lui este explicat în română. Versiunea 1.0.0 (publicată la 8 decembrie 2026) nu se actualizează singură, deci se înlocuiește manual, o singură dată.
 
-Ce conține programul: descărcare, conversie (inclusiv preseturi pentru dispozitive și lipire), căutare pe mai multe platforme (inclusiv YouTube Music, teatrul radiofonic eteatru.ro, TVR Plus, TRM și Radio România, ultimele patru cu catalogul pe categorii), redare cu imagine (ecran complet cu F, traducere în română a subtitrărilor sau a textului de pe imagine cu O), înregistrare audio și video (doar la TVR Plus, TRM și Radio România), albume și playlist-uri redate în ordine, iar albumele descărcate numerotate ca pe copertă. Numărul versiunii este în `src\Program.cs` (`AppVersion`), `src\AssemblyInfo.cs`, `src\app.manifest` și `despre.txt`.
+Ce conține programul: descărcare, conversie (inclusiv preseturi pentru dispozitive și lipire), căutare pe mai multe platforme (inclusiv YouTube Music, teatrul radiofonic eteatru.ro, TVR Plus, TRM și Radio România, ultimele patru cu catalogul pe categorii), redare cu imagine (ecran complet cu F, traducere în limba programului a subtitrărilor sau a textului de pe imagine cu O), înregistrare audio și video (doar la TVR Plus, TRM și Radio România), albume și playlist-uri redate în ordine, iar albumele descărcate numerotate ca pe copertă. Numărul versiunii este în `src\Program.cs` (`AppVersion`), `src\AssemblyInfo.cs`, `src\app.manifest` și `despre.txt`.
 
 ## 1. Tehnologia aleasă și motivul
 
@@ -32,6 +32,8 @@ cod sursa\
 ├─ README.md
 ├─ LICENSE                   licența MIT
 ├─ despre.txt                prezentarea programului, copiată lângă exe la compilare
+├─ readme-en.txt             aceeași prezentare, pe scurt, în engleză; copiată și ea lângă exe
+├─ README.en.md              prezentarea în engleză pentru pagina de pe GitHub
 ├─ src\
 │  ├─ Program.cs             punct de intrare, TLS, jurnal de erori
 │  ├─ AppPaths.cs            căi portabile (date\ lângă exe)
@@ -42,8 +44,11 @@ cod sursa\
 │  ├─ ProgramUpdater.cs      actualizarea programului însuși, din pagina Release de pe GitHub
 │  ├─ MainForm.ProgramUpdate.cs  întrebarea Da / Nu, repornirea la actualizarea programului și instalarea componentelor descărcate în fundal
 │  ├─ SpokenProgress.cs      anunțarea clasică a progresului (procentul real, la câteva secunde)
-│  ├─ SettingsForm.cs        fereastra Setări (Ctrl+virgulă)
-│  ├─ MainForm.Settings.cs   deschiderea ferestrei Setări și aplicarea setărilor
+│  ├─ SettingsForm.cs        fereastra Setări (Ctrl+virgulă), cu filele General și Schimbare limbă
+│  ├─ ShortcutsForm.cs       fereastra cu lista de comenzi rapide (F1)
+│  ├─ L.cs                   traducerile: detectarea limbii, încărcarea pachetelor, `L.T("text")` și `L.F("text {0}", valoare)`
+│  ├─ limbi\                 pachetele de limbi (`en.ini`, `fr.ini`...), incluse în exe
+│  ├─ MainForm.Settings.cs   deschiderea ferestrei Setări, aplicarea setărilor și repornirea la schimbarea limbii
 │  ├─ MediaCommands.cs       construire comenzi și citirea progresului
 │  ├─ MediaJoin.cs           analiza fișierelor și comenzile de lipire
 │  ├─ MainForm.cs            interfața: meniu, pagini Descărcare și Conversie, anunțuri
@@ -54,7 +59,7 @@ cod sursa\
 │  ├─ MediaPlayer.cs         redare cu imagine și sunet (yt-dlp → ffmpeg → waveOut + cadre), pauză, derulare, volum
 │  ├─ PlayerForm.cs          fereastra de redare: imaginea, tastele Space, săgeți, P, N, T, R, F, O, Escape și gesturile de mouse
 │  ├─ PlayerControlBar.cs    bara de jos pentru mouse (derulare, butoane, volum), fără focus și fără Tab
-│  ├─ ScreenOcr.cs           OCR pe cadre (Windows.Media.Ocr, prin reflecție) și traducere în română
+│  ├─ ScreenOcr.cs           OCR pe cadre (Windows.Media.Ocr, prin reflecție) și traducere în limba programului
 │  ├─ SubtitleTrack.cs       subtitrările clipului (yt-dlp, json3), traduse pe loturi și sincronizate cu redarea
 │  ├─ MainForm.UpNext.cs     redare: clipul următor, amestec aleatoriu de listă și sugestii (N și la terminare), repetarea (R)
 │  ├─ MainForm.ETeatru.cs    Căutare: arborele de categorii și anunțul noutăților, la eteatru.ro, TVR Plus, TRM și Radio România
@@ -70,11 +75,12 @@ cod sursa\
 │  ├─ MainForm.Tracklist.cs  numerotarea fișierelor și a metadatelor după lista oficială
 │  ├─ YouTubeErrors.cs       mesajul în română pentru refuzul YouTube („not a bot”)
 │  ├─ SiteSupport.cs         site-uri pe care yt-dlp nu le cunoaște (eteatru.ro, TVR Plus, TRM, Radio România); câte o clasă pentru fiecare site
-│  ├─ Sounds.cs              sunetele de început, gata și eroare
+│  ├─ Sounds.cs              sunetele de deschidere, închidere, început, gata și eroare
+│  ├─ sunete\                harpa (deschidere, închidere) și cutiuța muzicală (început, gata), incluse în exe; sursele și licențele lor
 │  ├─ AssemblyInfo.cs        versiune + TargetFramework 4.8 (activează accesibilitatea)
 │  ├─ app.manifest           DPI, căi lungi, controale comune v6, asInvoker
 │  └─ app.config             comutatoare explicite de accesibilitate WinForms
-└─ dist\Download Media Converter-portabil.zip   arhivă pentru distribuire (exe, config, despre.txt, LICENSE.txt)
+└─ dist\Download Media Converter-portabil.zip   arhivă pentru distribuire (exe, config, despre.txt, readme-en.txt, LICENSE.txt)
 ```
 
 Tot proiectul stă într-un singur folder (aici numit `Download Media Converter`; poate fi oriunde):
@@ -83,15 +89,16 @@ Tot proiectul stă într-un singur folder (aici numit `Download Media Converter`
 Download Media Converter\
 ├─ Download Media Converter.exe          programul, gata de folosit
 ├─ Download Media Converter.exe.config
-├─ despre.txt, LICENSE.txt
+├─ despre.txt, readme-en.txt, LICENSE.txt
 ├─ date\                                 creat la prima pornire
 │  ├─ setari.ini
 │  ├─ eteatru_catalog.txt, tvrplus_catalog.txt, trm_catalog.txt, radioromania_catalog.txt   cataloagele de la pornirea anterioară (pentru noutăți)
 │  ├─ tvrplus_cont.dat                   doar după autentificarea la TVR Plus: sesiunea, criptată
 │  ├─ erori.log                          doar dacă apar erori neașteptate
 │  ├─ sunete\                            opțional: sunete proprii
+│  ├─ limbi\                             opțional: traduceri proprii (vezi „Limba programului”)
 │  └─ instrumente\                       yt-dlp.exe, ffmpeg.exe, ffprobe.exe, deno.exe
-└─ cod sursa\                            structura de mai sus (src, build.ps1, README.md, LICENSE, despre.txt, dist)
+└─ cod sursa\                            structura de mai sus (src, build.ps1, README.md, README.en.md, LICENSE, despre.txt, readme-en.txt, dist)
 ```
 
 Dacă folderul aplicației nu poate fi scris (de exemplu în Program Files), datele sunt mutate automat în `%LOCALAPPDATA%\DownloadMediaConverter`.
@@ -110,7 +117,7 @@ Programul compilat se scrie în folderul de deasupra codului sursă (de exemplu 
 - Programul trebuie închis înainte de compilare, altfel scriptul se oprește cu un mesaj.
 - Pentru alt folder de ieșire: `build.ps1 -OutDir "E:\Alt folder"`.
 
-**Trimiterea programului altei persoane:** trimiteți arhiva `dist\Download Media Converter-portabil.zip`. Ea conține doar exe-ul, fișierul `.exe.config`, `despre.txt` și licența (`LICENSE.txt`). Folderul `date\`, cu setările, contul TVR Plus (dacă v-ați autentificat) și componentele de aproximativ 330 MB, nu intră în arhivă. Nu trimiteți nimănui acest folder. Nici codul sursă nu intră. Textul din `despre.txt` se editează în `cod sursa\despre.txt` și este copiat lângă exe la fiecare compilare.
+**Trimiterea programului altei persoane:** trimiteți arhiva `dist\Download Media Converter-portabil.zip`. Ea conține doar exe-ul, fișierul `.exe.config`, `despre.txt`, `readme-en.txt` și licența (`LICENSE.txt`). Folderul `date\`, cu setările, contul TVR Plus (dacă v-ați autentificat) și componentele de aproximativ 330 MB, nu intră în arhivă. Nu trimiteți nimănui acest folder. Nici codul sursă nu intră. Textul din `despre.txt` se editează în `cod sursa\despre.txt` și este copiat lângă exe la fiecare compilare.
 
 Programul se poate muta oricând în alt folder sau pe un stick USB, cu tot cu `date\`. La prima pornire într-un folder nou, fără `date\`, aplicația întreabă dacă să descarce componentele (aproximativ 150 MB).
 
@@ -137,7 +144,9 @@ Pașii unei actualizări:
 
 ### Fereastra Setări (Ctrl+virgulă)
 
-Se deschide din meniul Ajutor sau cu Ctrl+virgulă, din fereastra principală, de redare, de înregistrare și de lipire. În ordinea de Tab:
+Se deschide din meniul Ajutor sau cu Ctrl+virgulă, din fereastra principală, de redare, de înregistrare și de lipire. Are două file, **General** și **Schimbare limbă** (săgețile stânga / dreapta pe numele filei sau Ctrl+Tab, de oriunde din fereastră), iar sub ele, comune, butoanele Salvează setări și Anulează. La deschidere, focusul este pe numele filei **General**, iar la trecerea la cealaltă filă, pe numele ei, **Schimbare limbă**; Tab intră apoi în filă. Salvează setări aplică ce ați schimbat în ambele file.
+
+#### Fila General, în ordinea de Tab
 
 | Control | Bifat | Debifat |
 |---|---|---|
@@ -148,9 +157,42 @@ Se deschide din meniul Ajutor sau cu Ctrl+virgulă, din fereastra principală, d
 | Anunțuri de progres (Alt+P) | procentul la care s-a ajuns, pe măsură ce crește, la descărcări, actualizări și salvarea înregistrărilor | fără procente; începutul, sfârșitul și erorile se anunță |
 | Anunț progres conversie (Alt+O) | aceleași procente la conversie, lipire și transformarea de după descărcare | fără procente |
 | Sunete la începutul și la sfârșitul operațiilor (Alt+U) | se aud | nu se aud |
-| Ascultă sunetele (Alt+T) | buton: redă probele de început, gata și eroare, chiar dacă sunetele sunt debifate | |
+| Sunete la deschiderea și închiderea programului (Alt+I) | se aude harpa când apare fereastra și după ce programul s-a închis complet | nu se aud |
+| Ascultă sunetele (Alt+T) | buton: redă probele de deschidere, început, gata, eroare și închidere, chiar dacă sunetele sunt debifate | |
 | Salvează setări (Alt+S) | buton: scrie `setari.ini`, aplică imediat și anunță „Setările au fost salvate.” | |
 | Anulează (Alt+N sau Escape) | buton: închide fără să salveze | |
+
+#### Fila Schimbare limbă
+
+După trecerea pe filă, Tab intră direct în lista **Limba programului** (Alt+L), apoi urmează Salvează setări și Anulează.
+
+- Lista este un control Windows obișnuit: săgețile trec de la o limbă la alta, iar o literă duce la prima limbă care începe cu ea; apăsată din nou, trece la următoarea (în română, E duce la Engleză, apoi la Estoniană).
+- Fiecare limbă apare cu numele ei în limba programului și, în paranteză, în limba ei: „Estoniană (Eesti)”.
+- **Plimbarea prin listă nu schimbă nimic.** Limba nouă se aplică doar la Salvează setări; Anulează și Escape păstrează limba de dinainte.
+- **Aplicarea repornește programul**, ca toate textele să fie în limba nouă. Dacă nu se pierde nimic, repornește singur și anunță, în limba nouă, „Setările au fost salvate. Limba programului: ...”. Dacă sunt adrese scrise, fișiere în liste, rezultate de căutare sau o redare pornită, întreabă întâi; la Nu, limba se schimbă la pornirea următoare. Cât timp rulează o operație sau o înregistrare, programul nu repornește: limba se schimbă la pornirea următoare și acest lucru se anunță.
+
+### Limba programului
+
+**La prima pornire**, cât timp `setari.ini` nu are rândul `limba=`, programul ia limba de afișare din Windows: `ro-RO` → română, `hu-HU` → maghiară, `de-DE` → germană, orice engleză → engleză. Dacă limba din Windows nu are pachet, pornește în **engleză**. Alegerea se scrie în `setari.ini` (`limba=ro`), deci detectarea se face o singură dată. De atunci se respectă limba salvată, și după actualizări, și pe alt calculator (programul mutat pe un stick USB). Cine actualizează de la o versiune fără acest rând trece o singură dată prin detectare.
+
+**Limbi (20):** bulgară, cehă, croată, engleză, estoniană, franceză, germană, greacă, italiană, maghiară, neerlandeză, poloneză, portugheză, română, rusă, sârbă (cu litere latine), slovacă, spaniolă, turcă, ucraineană.
+
+- **Toate cele 20 de limbi sunt complete**: meniurile, ferestrele, explicațiile, mesajele, anunțurile pentru cititorul de ecran și lista de la F1. Traducerile, în afară de română, nu au fost verificate de vorbitori nativi, deci pot avea formulări de corectat. Un text care ar lipsi dintr-un pachet (de exemplu, într-o traducere proprie) apare în engleză.
+- Rămân în română, oricare ar fi limba: datele de pe site-uri (titluri, numele posturilor, programul TV și radio) și jurnalul programului, folosit la depanare.
+- **Literele de acces (Alt+literă) sunt aceleași în toate limbile**, cele din română, deci tastele din acest document sunt valabile peste tot. Când litera nu există în textul tradus, apare la sfârșit, în paranteză: „Datei (F)”.
+
+**Pachetele** sunt fișiere text UTF-8, câte un rând pentru fiecare text:
+
+```
+&Salvează setări=Save settings
+Căutare încheiată: {0} rezultate.=Search finished: {0} results.
+```
+
+În stânga este textul românesc din cod, în dreapta traducerea. `\n` înseamnă rând nou, `\t` tab, `\=` semnul egal din textul românesc, iar `{0}`, `{1}` sunt valori și trebuie păstrate. Rândurile care încep cu `#` sunt comentarii. Ordinea de căutare: limba aleasă, apoi engleza, apoi textul românesc.
+
+Pentru a corecta sau completa o traducere fără recompilare, puneți în `date\limbi\` un fișier cu același nume (de exemplu `fr.ini`), doar cu rândurile dorite: ele au prioritate față de cele incluse. Un fișier cu alt cod (`sv.ini`) adaugă o limbă nouă în listă, iar tasta O traduce atunci în ea, dacă Google Translate o are (rândurile „Traducere în română” se traduc cu numele acelei limbi). Pentru o limbă inclusă în exe, fișierul se pune în `src\limbi\` și se rulează `build.ps1`.
+
+### Bifele la prima pornire
 
 **La toată lumea, toate bifele pornesc bifate**: și la o copie nouă, și la prima pornire după actualizarea de la o versiune mai veche de 2.0.0, oricare ar fi fost alegerile de atunci. Se face o singură dată (`setari_bifate_implicit=1` în `setari.ini`): ce debifați apoi rămâne debifat, și după actualizările următoare. Celelalte setări (foldere, formate, volum) se păstrează.
 
@@ -166,7 +208,7 @@ Folderul `date\` (setările, componentele, cataloagele, contul TVR Plus) nu este
 
 Un program pornit nu poate fi șters, dar poate fi redenumit: cel vechi devine `Download Media Converter.exe.vechi` și se șterge la repornire.
 
-**Pentru publicarea unei versiuni noi**, Release-ul de pe GitHub trebuie să aibă: eticheta de forma `v2.0.0`, aceeași cu `AppVersion`; arhiva cu numele exact `DownloadMediaConverter-portabil.zip`; în descriere, un rând `**Ce e nou**` urmat de lista schimbărilor (textul din întrebare).
+**Pentru publicarea unei versiuni noi**, Release-ul de pe GitHub trebuie să aibă: eticheta de forma `v2.1.0`, aceeași cu `AppVersion`; arhiva cu numele exact `DownloadMediaConverter-portabil.zip`; în descriere, un rând `**Ce e nou**` urmat de lista schimbărilor (textul din întrebare) și un rând `**What's new**` cu aceeași listă în engleză. Programul în română arată prima listă, iar cel în altă limbă, pe a doua; dacă una lipsește, o arată pe cealaltă. Versiunile până la 2.0.0 o cunosc doar pe cea în română. Fiecare listă are cel mult 900 de caractere.
 
 ## 5. Interfața nu se blochează
 
@@ -378,7 +420,7 @@ Se deschide și primește focusul singură la Redare. Conține imaginea clipului
 | T | spune timpul curent |
 | R | repetarea clipului, pornită / oprită („Repetare pornită” / „Repetare oprită”) |
 | F | ecran complet (pornit / oprit); rămâne așa și la clipul următor. **Nu există la YouTube Music, la eteatru.ro, la Radio România și la radioul TRM** (doar sunet): tasta F nu face nimic și nu anunță nimic, opțiunea lipsește din meniul de clic dreapta, butonul lipsește din bară, dublu-clicul nu face nimic, iar descrierea câmpului „Starea redării” nu mai pomenește F. Dacă ecranul complet era pornit de la un clip anterior, fereastra revine singură la normal când începe o piesă YouTube Music sau un spectacol eteatru.ro. |
-| O | traducere în română, pornit / oprit: subtitrările clipului sau, dacă nu are, textul de pe imagine (OCR). **Nu există la YouTube Music, la eteatru.ro, la Radio România și la radioul TRM:** tasta O nu face nimic și nu anunță nimic, „Traducere în română” lipsește din meniul de clic dreapta, butonul „Traducere (O)” lipsește din bară, iar descrierea câmpului „Starea redării” nu mai pomenește O. O traducere pornită la un clip YouTube rămâne pornită pentru următoarele clipuri cu imagine, dar nu rulează la YouTube Music și eteatru.ro. |
+| O | traducere în limba programului, pornit / oprit: subtitrările clipului sau, dacă nu are, textul de pe imagine (OCR). **Nu există la YouTube Music, la SoundCloud, la eteatru.ro, la Radio România și la radioul TRM:** tasta O nu face nimic și nu anunță nimic, „Traducere în română” lipsește din meniul de clic dreapta, butonul „Traducere (O)” lipsește din bară, iar descrierea câmpului „Starea redării” nu mai pomenește O. O traducere pornită la un clip YouTube rămâne pornită pentru următoarele clipuri cu imagine, dar nu rulează la YouTube Music, SoundCloud și eteatru.ro. |
 | Escape (sau Alt+F4) | oprește redarea și închide fereastra; focusul revine în lista de rezultate (sau în arborele de categorii, dacă redarea a pornit de acolo) |
 
 Cum funcționează: yt-dlp găsește fluxurile clipului (la TVR Plus, adresa vine de la site, cu contul dumneavoastră; la TRM, din pagina canalului sau a episodului; la Radio România, fluxul postului sau fișierul episodului), iar un ffmpeg decodează sunetul (redat prin waveOut). Alt ffmpeg decodează imaginea (640 × 360, 25 de cadre pe secundă), sincronizată după sunet. La YouTube, care nu permite citirea directă a fluxurilor, yt-dlp le descarcă în paralel în fișiere temporare, iar redarea începe înainte de terminarea descărcării. Fișierele temporare se șterg la oprire, la clipul următor și la pornirea programului. Un clip YouTube pornește în aproximativ 10–15 secunde (analiza yt-dlp), iar unul de pe celelalte platforme în câteva secunde. Clipurile fără imagine (de exemplu SoundCloud) se redau doar cu sunet.
@@ -387,9 +429,9 @@ Cum funcționează: yt-dlp găsește fluxurile clipului (la TVR Plus, adresa vin
 - **YouTube Music:** doar sunetul se descarcă (fără imagine). Se folosește întâi clientul YouTube „tv_simply”, care dă fluxul fără pauza de 5 secunde cerută de varianta obișnuită, iar ffmpeg citește fișierul pe măsură ce se descarcă (`-seekable 0`), fără să aștepte terminarea lui. Varianta obișnuită pornește doar dacă tv_simply eșuează (de exemplu cu un yt-dlp mai vechi) sau nu aduce date în 7 secunde. Atunci rămâne descărcarea care aduce prima date. Cele două nu pornesc deodată, pentru că se încetinesc reciproc. Măsurat pe aceeași piesă: aproximativ 7 secunde, față de 10,5–13 secunde înainte.
 - **eteatru.ro:** părțile spectacolelor sunt fișiere MP3 directe, deci nu mai trec prin analiza yt-dlp (aproximativ 2,7 secunde câștigate). ffmpeg le citește direct, iar durata vine de la ffprobe (sub o secundă). Spectacolul pornește în aproximativ 2,5 secunde de la Redare (înainte, aproximativ 4 secunde). Derularea, durata și „din ...” funcționează ca înainte.
 
-**Traducere în română (tasta O).** Pentru seriale, documentare sau orice clip cu subtitrări ori texte pe ecran. Textul tradus apare sus pe imagine și este citit de NVDA/JAWS. A doua apăsare pe O oprește traducerea („Traducere oprită”). Traducerea rămâne pornită și la clipul următor (P / N).
+**Traducere în limba programului (tasta O).** Limba este cea aleasă în Setări, fila Schimbare limbă: cu programul în română se traduce în română, cu programul în greacă, în greacă. În sârbă, traducerea apare cu litere latine, ca programul. Exemplele de mai jos sunt pentru română. Pentru seriale, documentare sau orice clip cu subtitrări ori texte pe ecran. Textul tradus apare sus pe imagine și este citit de NVDA/JAWS. A doua apăsare pe O oprește traducerea („Traducere oprită”). Traducerea rămâne pornită și la clipul următor (P / N).
 
-1. **Subtitrările clipului (prima variantă).** Multe clipuri, mai ales pe YouTube, au subtitrarea separat de imagine (butonul CC), deci nu se vede în imagine. La O, programul află printr-o singură interogare yt-dlp (aproximativ 6 secunde) ce subtitrări are clipul. Le alege în ordinea: subtitrarea scrisă de autor în română, în engleză sau în altă limbă, apoi subtitrarea automată în limba originală a clipului (de exemplu documentarele fără CC). Fișierul se descarcă direct (json3 la YouTube, VTT sau SRT în rest). Dacă serverul refuză temporar (HTTP 429), încearcă din nou de 3 ori. Dacă tot nu reușește, se anunță motivul („Subtitrarea nu s-a putut descărca acum: ...”) și se trece pe OCR; O apăsat de două ori încearcă din nou. Rezultatul se notează și în jurnal (Ajutor → Salvează jurnalul). Se anunță ce s-a găsit, de exemplu „Subtitrare în engleză, tradusă în română.”. Rândurile se traduc pe loturi, începând cu cele de la poziția curentă; primele sunt gata în câteva secunde. Apoi fiecare rând se afișează și se citește exact când apare în clip, inclusiv după derulare. Varianta tradusă automat de YouTube nu se folosește, pentru că YouTube o refuză des („HTTP 429”).
+1. **Subtitrările clipului (prima variantă).** Multe clipuri, mai ales pe YouTube, au subtitrarea separat de imagine (butonul CC), deci nu se vede în imagine. La O, programul află printr-o singură interogare yt-dlp (aproximativ 6 secunde) ce subtitrări are clipul. Le alege în ordinea: subtitrarea scrisă de autor în limba programului, în engleză sau în altă limbă, apoi subtitrarea automată în limba originală a clipului (de exemplu documentarele fără CC). Fișierul se descarcă direct (json3 la YouTube, VTT sau SRT în rest). Dacă serverul refuză temporar (HTTP 429), încearcă din nou de 3 ori. Dacă tot nu reușește, se anunță motivul („Subtitrarea nu s-a putut descărca acum: ...”) și se trece pe OCR; O apăsat de două ori încearcă din nou. Rezultatul se notează și în jurnal (Ajutor → Salvează jurnalul). Se anunță ce s-a găsit, de exemplu „Subtitrare în engleză, tradusă în română.”. Rândurile se traduc pe loturi, începând cu cele de la poziția curentă; primele sunt gata în câteva secunde. Apoi fiecare rând se afișează și se citește exact când apare în clip, inclusiv după derulare. Varianta tradusă automat de YouTube nu se folosește, pentru că YouTube o refuză des („HTTP 429”).
    Fiecare rând nou se trimite la NVDA/JAWS ca anunț important (UI Automation, „ImportantMostRecent”), din câmpul „Starea redării”, care are focusul. Așa se citește imediat, fără să mute focusul, și în timpul redării, și după reluarea din pauză. Un rând nou întrerupe citirea celui vechi, ca vocea să rămână sincronizată cu clipul. După o derulare se citește rândul de la noua poziție.
 
    Detaliu tehnic, important pentru citirea în timp real:
@@ -397,7 +439,7 @@ Cum funcționează: yt-dlp găsește fluxurile clipului (la TVR Plus, adresa vin
    - Imaginea se desenează cu GDI (StretchDIBits), nu cu GDI+. Pe ecran complet, GDI+ avea nevoie de aproximativ 220 ms pentru un cadru și bloca firul interfeței. Cu GDI durează 13–37 ms, iar firul interfeței rămâne liber cel puțin jumătate din timp.
 2. **OCR pe imagine (dacă clipul nu are subtitrări; la TVR Plus și TRM, direct).** Se anunță „Clipul nu are subtitrări. Se citește și se traduce textul de pe imagine (OCR).”, iar la TVR Plus și TRM doar „Se citește textul de pe imagine.”. Un text format doar din cifre (un an, un scor) se citește ca „Text pe imagine: …”, fără traducere.
 
-Despre OCR: cât timp este pornit, programul ia cam la fiecare 1,5 secunde cadrul curent, îl mărește de 3 ori și recunoaște textul cu motorul OCR inclus în Windows 10/11 (Windows.Media.Ocr). Textul nou se traduce în română prin Google Translate, deci e nevoie de internet. Traducerea apare sus pe imagine, cu galben pe fond închis, pentru cei care văd, și este citită de NVDA/JAWS („Traducere: ...”). Un text care rămâne pe ecran nu se repetă. Dacă e deja în română, se citește așa cum e. Fără internet, se afișează și se citește textul netradus. Nu se adaugă niciun control la Tab. Recunoașterea folosește limbile Windows care au OCR; alte limbi se adaugă din Setări Windows → Oră și limbă → Limbă. Motorul se încarcă la rulare, prin reflecție, așa că programul se compilează în continuare doar cu csc.exe, fără Windows SDK.
+Despre OCR: cât timp este pornit, programul ia cam la fiecare 1,5 secunde cadrul curent, îl mărește de 3 ori și recunoaște textul cu motorul OCR inclus în Windows 10/11 (Windows.Media.Ocr). Textul nou se traduce în limba programului prin Google Translate, deci e nevoie de internet. Traducerea apare sus pe imagine, cu galben pe fond închis, pentru cei care văd, și este citită de NVDA/JAWS („Traducere: ...”). Un text care rămâne pe ecran nu se repetă. Dacă e deja în limba programului, se citește așa cum e. Fără internet, se afișează și se citește textul netradus. Nu se adaugă niciun control la Tab. Recunoașterea folosește limbile Windows care au OCR; alte limbi se adaugă din Setări Windows → Oră și limbă → Limbă. Motorul se încarcă la rulare, prin reflecție, așa că programul se compilează în continuare doar cu csc.exe, fără Windows SDK.
 
 **Clipul următor și sugestiile „Up next” (N și automat la sfârșit).** La sfârșitul unui clip, redarea continuă singură, fără să apăsați N. N, butonul „Clipul următor” din bară și meniul de clic dreapta fac același lucru:
 
@@ -441,16 +483,21 @@ Bilibili, Niconico, Google Video și Yahoo au și ele căutare în yt-dlp. La te
 
 | Moment | Sunet |
 |---|---|
-| Începe o descărcare, o conversie sau o lipire | două note scurte, urcătoare |
-| Operația s-a terminat (măcar un element reușit) | acord major de patru note, ca un clopoțel |
-| Operația a eșuat complet | două note grave, coborâtoare |
+| Apare fereastra programului | harpă, 1,6 secunde |
+| Programul s-a închis complet | harpă, 2,8 secunde, până la capăt |
+| Începe o descărcare, o conversie sau o lipire | cutiuță muzicală mecanică: frază urcătoare, ~3 secunde (`inceput`) |
+| Operația s-a terminat (măcar un element reușit) | cutiuță muzicală mecanică: acord cald, ~2 secunde (`gata`) |
+| Operația a eșuat complet | două note grave, coborâtoare (`eroare`) |
 
-La oprirea manuală nu se aude niciun sunet de final. În Setări (Ctrl+virgulă) sunt două opțiuni pentru sunete:
+**Sunetul de închidere** se aude numai la închiderea reală. Alt+F4 sau Ieșire nu îl pornesc: dacă rulează o operație ori o înregistrare este nesalvată, programul întreabă întâi, iar dacă renunțați la închidere nu se aude nimic. Se aude abia după ce s-a încheiat și procesul programului, la aproximativ 0,7 secunde. Pentru că un program încheiat nu mai poate reda nimic, la ieșire pornește o copie a lui, fără fereastră (`--sunet-inchidere`), care îi așteaptă închiderea, face o scurtă pauză, redă sunetul și se închide singură, în total cam 4 secunde. Dacă programul nu se închide în 20 de secunde, sunetul nu se mai aude. Cu bifa sunetului scoasă, copia nu pornește.
 
-- bifa **Sunete la începutul și la sfârșitul operațiilor** le activează sau le dezactivează;
+La oprirea manuală nu se aude niciun sunet de final. În Setări (Ctrl+virgulă) sunt trei opțiuni pentru sunete:
+
+- bifa **Sunete la începutul și la sfârșitul operațiilor** le activează sau le dezactivează pe cele de la descărcare, conversie, lipire și înregistrare;
+- bifa **Sunete la deschiderea și închiderea programului** le activează sau le dezactivează pe cele de harpă;
 - butonul **Ascultă sunetele** redă câte o probă din fiecare.
 
-Sunetele sunt generate de program. Le puteți înlocui cu fișiere proprii puse în `date\sunete\`, cu numele `inceput.wav`, `gata.wav` și `eroare.wav`; fișierele noi se încarcă la următoarea pornire a programului.
+Harpa și cutiuța muzicală sunt incluse în exe (`src\sunete`), iar sunetul de eroare este generat de program. Cutiuța este compusă din note reale, înregistrate de Luisalvaz (vezi secțiunea 14). La oprirea Windows, la repornirea după o actualizare și la repornirea pentru schimbarea limbii, sunetul de închidere nu se aude. Le puteți înlocui cu fișiere proprii puse în `date\sunete\`, cu numele `deschidere.wav`, `inchidere.wav`, `inceput.wav`, `gata.wav` și `eroare.wav`; fișierele noi se încarcă la următoarea pornire a programului.
 
 ## 8. Platforme de pe care se poate descărca
 
@@ -525,7 +572,7 @@ TVR Plus este o sursă de căutare, cu arbore de categorii ca eteatru.ro. **Nu s
   - Enter pe „Acum” deschide meniul cu „Redare” pentru canalul în direct (cu cont, ca orice redare). Enter pe un program viitor spune când începe, iar pe unul trecut, că s-a încheiat.
   - Ziua TV ține de la 06:00 la 06:00, ca pe site: programele de după miezul nopții sunt la sfârșitul zilei precedente. Unele canale (de exemplu TVR Craiova, TVR Târgu Mureș și TVR Moldova) pot să nu aibă programul publicat; atunci se spune acest lucru.
 - **În Rezultate:** căutarea găsește numele emisiunilor și rubricile din catalog („teatru” aduce piesele din „TEATRU TV”). Enter pe o emisiune îi arată episoadele, iar Escape revine; pe un film, un episod sau un canal, Enter deschide meniul cu „Redare” selectată.
-- **Redarea** este cu imagine, deci F și O există; O citește direct textul de pe imagine (OCR), cu anunțul „Se citește textul de pe imagine.”; textul în altă limbă se traduce în română. Transmisiunile în direct nu se pot derula.
+- **Redarea** este cu imagine, deci F și O există; O citește direct textul de pe imagine (OCR), cu anunțul „Se citește textul de pe imagine.”; textul în altă limbă se traduce în limba programului. Transmisiunile în direct nu se pot derula.
 - **Anunțul catalogului**, o dată pe pornire, doar pe Căutare cu TVR Plus ales: „Catalog actualizat: 2 emisiuni noi, episoade noi la 5 emisiuni.” sau „Catalog verificat: nu au apărut emisiuni sau episoade noi.”. Regulile sunt cele de la eteatru.ro: catalogul se citește în fundal la pornire (sau la prima alegere a sursei, dacă atunci nu era internet), fără reîmprospătare periodică, iar anunțul se aude imediat dacă sunteți deja acolo, altfel la intrarea pe pagină, la alegerea sursei sau la revenirea din redare. Lista se ține în `date\tvrplus_catalog.txt` și se salvează abia după anunț. Program TV nu intră în această verificare.
 - **Adresele TVR Plus** lipite pe pagina Descărcare nu se descarcă: programul spune că site-ul nu permite descărcarea.
 - **Limitele site-ului:** un cont se poate folosi pe cel mult două dispozitive deodată, iar unele emisiuni sunt disponibile doar în Uniunea Europeană.
@@ -586,7 +633,7 @@ La celelalte platforme butoanele, tasta și opțiunea nu există, iar Tab rămâ
 
 ## 9. Comenzi rapide
 
-Lista completă este și în aplicație, la Ajutor → Comenzi rapide (F1).
+Lista completă este și în aplicație, la Ajutor → Comenzi rapide (F1). Fereastra are un câmp doar pentru citire, cu cursorul pe primul rând: săgețile sus / jos trec de la un rând la altul, Page Up / Page Down derulează, iar textul se poate selecta și copia (Ctrl+A, Ctrl+C). Enter sau Escape închide, iar Tab duce la butonul Închide. Fereastra se poate mări și încape pe orice ecran.
 
 | Tastă | Acțiune |
 |---|---|
@@ -609,7 +656,7 @@ Lista completă este și în aplicație, la Ajutor → Comenzi rapide (F1).
 | Alt+G (pagina Căutare, doar la Radio România) | Categorii Radio România: În direct, Emisiuni, Program radio; Săgeată dreapta pe o emisiune îi arată episoadele |
 | Enter pe un playlist / canal / emisiune TVR Plus, TRM sau Radio România; Escape (lista de rezultate) | deschide clipurile sau episoadele; înapoi la rezultatele anterioare |
 | Escape în câmpurile de text, în lista de rezultate și în arborele de categorii | fără sunetul de eroare („ding”): tasta se oprește în fereastra principală (`ProcessCmdKey`) înainte să ajungă la control |
-| Fereastra de redare: Space; Săgeată stânga / dreapta (cu Ctrl: un minut); Săgeată sus / jos; P / N; T; R; F; O; I; Escape | pauză; derulare; volum (anunțat doar în procente); clipul anterior / următor (în album, playlist sau canal: în ordine, apoi amestec aleatoriu; altfel amestec aleatoriu); timpul; repetarea clipului; ecran complet; traducere în română (subtitrări sau OCR); fereastra de înregistrare audio / video (doar la TVR Plus, TRM și Radio România); închide. F și O nu există la YouTube Music, eteatru.ro, Radio România și la radioul TRM. |
+| Fereastra de redare: Space; Săgeată stânga / dreapta (cu Ctrl: un minut); Săgeată sus / jos; P / N; T; R; F; O; I; Escape | pauză; derulare; volum (anunțat doar în procente); clipul anterior / următor (în album, playlist sau canal: în ordine, apoi amestec aleatoriu; altfel amestec aleatoriu); timpul; repetarea clipului; ecran complet; traducere în limba programului (subtitrări sau OCR); fereastra de înregistrare audio / video (doar la TVR Plus, TRM și Radio România); închide. F și O nu există la YouTube Music, eteatru.ro, Radio România și la radioul TRM; la SoundCloud lipsește doar O. |
 | Tab în fereastra de redare (TVR Plus, TRM, Radio România) | Înregistrare audio sau video, ales automat, și Opțiuni; după pornire: Oprire înregistrare, Pauză / Reluare înregistrare, Previzualizare, Salvare ca. Enter sau Space apasă butonul |
 | Fereastra Înregistrare: Alt+N; Alt+P / Alt+R; Alt+V; Alt+O; Alt+S; Ctrl+Săgeată stânga / dreapta; Escape | pornește / oprește înregistrarea; pauză / reluare; previzualizare; Opțiuni (înainte de pornire); Salvare ca; derularea previzualizării cu 10 secunde; închide |
 | Opțiuni înregistrare: Alt+F; Alt+C (audio) / Alt+R (video); Enter sau Alt+S; Escape sau Alt+A | formatul; calitatea / rezoluția; salvează opțiunile; renunță |
@@ -630,7 +677,7 @@ Toate funcțiile se pot folosi și cu mouse-ul, ca într-un player sau convertor
   - timpul curent și durata;
   - Mut și bara de volum (clic sau tragere);
   - Înregistrare (I), butonul cu punct roșu, doar la TVR Plus, TRM și Radio România;
-  - Traducere (O) și Ecran complet (F); aceste două butoane lipsesc la YouTube Music, eteatru.ro, Radio România și la radioul TRM.
+  - Traducere (O) și Ecran complet (F); aceste două butoane lipsesc la YouTube Music, eteatru.ro, Radio România și la radioul TRM; la SoundCloud lipsește doar Traducere.
 
   Este un singur control desenat, fără focus. „Starea redării” rămâne singura oprire de Tab; la TVR Plus, TRM și Radio România urmează butoanele de înregistrare.
 - **Pe imagine:**
@@ -665,7 +712,7 @@ Programul nu are cont propriu, nu are reclame și nu colectează date despre uti
 - **Cataloage:** la fiecare pornire se citesc cataloagele publice eteatru.ro, TVR Plus, TRM și Radio România, fără date despre utilizator. Programul TV al unui canal se cere de la TVR Plus, TRM sau Radio România doar când deschideți canalul ori postul.
 - **Contul TVR Plus (doar dacă îl folosiți):** emailul și parola, iar la un cont nou și numele, se trimit direct la TVR Plus, prin HTTPS. Parola nu se păstrează. După autentificare, cererile de redare, „Lista mea” și „Autorizează dispozitiv” conțin contul dumneavoastră, ca pe site.
 - **Lista oficială a pieselor:** după descărcarea unei liste de cel mult 100 de piese, numele artistului și al albumului (sau titlul listei) se trimit la Deezer și, dacă e nevoie, la iTunes și MusicBrainz. De la electrecord.ro se citește doar lista lor de produse, fără să se trimită ce ați descărcat.
-- **Traducere (tasta O, în redare):** textul subtitrărilor clipului sau textul recunoscut pe imagine se trimite la Google Translate (translate.googleapis.com), ca să fie tradus în română. Recunoașterea textului de pe imagine (OCR) se face pe calculator, cu motorul din Windows; imaginile nu se trimit nicăieri.
+- **Traducere (tasta O, în redare):** textul subtitrărilor clipului sau textul recunoscut pe imagine se trimite la Google Translate (translate.googleapis.com), ca să fie tradus în limba programului. Recunoașterea textului de pe imagine (OCR) se face pe calculator, cu motorul din Windows; imaginile nu se trimit nicăieri.
 - **Versiunea programului:** la fiecare pornire, după setarea „Actualizare automată a programului”, programul citește de pe GitHub (api.github.com) ultima versiune publicată. Nu trimite date despre utilizator, doar numele și versiunea programului, ca orice cerere web.
 - **Componente:** yt-dlp, FFmpeg și Deno se descarcă doar din sursele oficiale (GitHub yt-dlp, gyan.dev, GitHub Deno). Prima descărcare se face cu acordul utilizatorului, iar actualizările după setarea „Actualizare automată a componentelor”; fiecare fișier se verifică cu amprenta SHA-256 publicată de sursă (vezi secțiunea 4).
 
@@ -675,7 +722,7 @@ Istoricul căutărilor nu se scrie pe disc și se șterge la ieșirea din progra
 
 - **YouTube poate refuza toate cererile de pe o conexiune** („Sign in to confirm you're not a bot”), uneori săptămâni la rând. Programul spune atunci: „YouTube refuză deocamdată cererile de pe această conexiune. Încercați mai târziu sau deschideți clipul în browser.”. Programul nu are autentificare la YouTube; celelalte platforme nu sunt afectate.
 - **YouTube refuză uneori temporar** descărcarea sau redarea (eroarea HTTP 403 sau 429), mai ales după multe cereri la rând. De obicei merge din nou după câteva minute. Pentru subtitrări, programul reîncearcă singur de 3 ori.
-- **Traducerea cu O** are nevoie de subtitrări (scrise de autor sau automate) sau de text vizibil pe imagine. Un clip doar vorbit, fără subtitrări, nu are ce traduce. Așa sunt multe clipuri de pe alte platforme decât YouTube. Recunoașterea vorbirii (de exemplu Whisper) nu este inclusă. La YouTube Music, eteatru.ro, Radio România și radioul TRM (doar sunet) tasta O nu există.
+- **Traducerea cu O** are nevoie de subtitrări (scrise de autor sau automate) sau de text vizibil pe imagine. Un clip doar vorbit, fără subtitrări, nu are ce traduce. Așa sunt multe clipuri de pe alte platforme decât YouTube. Recunoașterea vorbirii (de exemplu Whisper) nu este inclusă. La YouTube Music, SoundCloud, eteatru.ro, Radio România și radioul TRM (doar sunet) tasta O nu există.
 - **Traducerea are nevoie de internet** și depinde de serviciul Google Translate. Subtitrările automate sunt mai puțin exacte decât cele scrise de autor, deci și traducerea lor.
 - **Programul nu este semnat digital.** La prima pornire, Windows SmartScreen poate afișa „Windows a protejat computerul”; se alege „Mai multe informații”, apoi „Executare oricum”.
 - **Cu JAWS** programul a fost încercat mai puțin decât cu NVDA. Orice problemă de citire este binevenită ca raport.
@@ -683,12 +730,14 @@ Istoricul căutărilor nu se scrie pe disc și se șterge la ieșirea din progra
 - **TRM:** fără descărcare. Uneori site-ul trm.md răspunde greu, iar programul unui canal apare abia după câteva secunde.
 - **Radio România:** programul este cel publicat de fiecare post, deci poate avea greșeli sau zile lipsă. Cele mai multe episoade nu se pot descărca, ca pe site.
 - **Înregistrarea** pornește după câteva secunde, cât durează conectarea la sursă. La televiziunile în direct, îmbinarea de după o pauză poate avea o mică tresărire a imaginii. Înregistrarea oprită, dar nesalvată, există doar temporar: după o oprire forțată a programului sau a calculatorului se pierde.
+- **OCR:** Windows recunoaște doar textul scris cu literele limbilor instalate în el; pentru chirilice sau greacă trebuie adăugată limba respectivă în Setări Windows.
+- **Limba:** butoanele Da / Nu din întrebări sunt desenate de Windows, deci sunt în limba lui. Traducerile, în afară de română, nu au fost verificate de vorbitori nativi (vezi „Limba programului”).
 - **Nu descarcă** de pe servicii protejate la copiere (Netflix, Spotify, Disney+) și nici conținut privat care cere autentificare.
 
 ## 13. Pașii următori propuși
 
 - Test manual complet cu NVDA și JAWS. Ajustarea textelor anunțate se face în `MainForm.cs` (`Announce`).
-- Fișiere de limbă (ro/en) pentru traducerea interfeței.
+- Verificarea traducerilor de către vorbitori nativi.
 - Un dialog de selectare a folderului mai modern (IFileOpenDialog) în locul `FolderBrowserDialog`.
 - Descărcări paralele, cu un număr configurabil.
 - Opțiuni avansate de conversie: tăiere, normalizare volum, alegerea pistei audio din DVD.
@@ -699,6 +748,22 @@ Istoricul căutărilor nu se scrie pe disc și se șterge la ieșirea din progra
 Aplicația a fost realizată cu ajutorul lui Claude, un asistent de inteligență artificială dezvoltat de Anthropic. Ideea, cerințele, testarea pe Windows și verificarea cu NVDA și JAWS au fost făcute de autor, Daniel Tataru.
 
 Oferită gratuit, așa cum este, fără garanții, sub [licența MIT](LICENSE).
+
+### Platformele și drepturile asupra conținutului
+
+- **Program independent.** Download Media Converter nu este afiliat cu YouTube, SoundCloud, Dailymotion, PeerTube, Internet Archive, eteatru.ro, TVR, Teleradio-Moldova, Radio România sau alte platforme și nu este aprobat ori sponsorizat de ele. Numele lor apar doar ca să arate sursa și aparțin proprietarilor.
+- **Nu găzduiește și nu redistribuie conținut.** Redarea pornește direct de pe serverele platformelor, iar programul nu ocolește protecția la copiere (DRM).
+- **Drepturile asupra conținutului** aparțin deținătorilor lor. Descărcați și înregistrați doar pentru uz personal și doar ce vă permit legea din țara dumneavoastră și condițiile fiecărui site. Răspunderea pentru folosire este a utilizatorului.
+- **Disponibilitatea** ține de platforme: unele emisiuni pot lipsi în afara României sau a Republicii Moldova, iar platformele își pot schimba oricând site-ul.
+- **Reprezentați o platformă** și aveți o cerere despre prezența ei în program? Scrieți la [Issues](https://github.com/DanielTataru626/download-media-converter/issues).
+
+> **In English:** Download Media Converter is an independent program. It is not affiliated with, endorsed or sponsored by any of the platforms it can access; their names belong to their owners and are used only to identify the source. It does not host or redistribute content and does not circumvent copy protection (DRM). Download and record only for personal use and only what the law in your country and the terms of each site allow; you are responsible for how you use it. Some shows may be unavailable outside Romania or Moldova. If you represent a platform and have a request about it, please open an [issue](https://github.com/DanielTataru626/download-media-converter/issues).
+
+### Sunetele și componentele
+
+Sunetele de harpă (`deschidere.wav`, `inchidere.wav`) sunt compuse din note reale din [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), de Versilian Studios, oferite sub [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domeniu public).
+
+Sunetele de cutiuță muzicală (`inceput.wav`, `gata.wav`) sunt compuse din înregistrările [„Music box notes”](https://commons.wikimedia.org/wiki/File:Music_box_notes_1.ogg) de Luisalvaz (Wikimedia Commons), tăiate, combinate și ajustate ca volum. Atât înregistrările, cât și aceste două sunete sunt sub licența [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ro), nu sub MIT.
 
 Componentele descărcate automat la prima pornire nu fac parte din acest program. Nu sunt incluse în arhivă: programul le descarcă direct din sursele lor oficiale, cu acordul utilizatorului. Fiecare are licența proprie:
 
